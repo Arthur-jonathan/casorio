@@ -1,0 +1,768 @@
+:root {
+  --azul-marinho: #16263E;
+  --azul-marinho-escuro: #0E192B;
+  --azul-poeira: #5A768E;
+  --off-white: #F8F5EE;
+  --papel-envelope: #EFE9DC;
+  --branco: #FFFFFF;
+  --dourado: #BFA065;
+  --dourado-claro: #E6CE9C;
+  --dourado-escuro: #A38347;
+  --texto: #2E343B;
+  --suave: #5C6670;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--azul-marinho-escuro);
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  color: var(--texto);
+  background: transparent;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* FOTO DO CASAL FIXA NO FUNDO DO SITE INTEIRO (PC E CELULAR) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("img/fundo-casal.jpeg");
+  background-size: cover;
+  background-position: center 32%;
+  background-repeat: no-repeat;
+  z-index: -2;
+}
+
+/* PELÍCULA SUAVE EM AZUL-MARINHO PARA GARANTIR LEITURA DOS TEXTOS */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 25, 43, 0.34) 0%,
+    rgba(14, 25, 43, 0.56) 100%
+  );
+  z-index: -1;
+}
+
+body.bloqueado {
+  overflow: hidden;
+}
+
+/* ==========================================
+   ANIMAÇÃO DE ABERTURA DO ENVELOPE (A&A)
+   ========================================== */
+.tela-envelope {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(14, 25, 43, 0.72), rgba(14, 25, 43, 0.84)),
+    url("fundo-casal.jpg") center 32% / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.tela-envelope.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-wrapper {
+  text-align: center;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.envelope-corpo {
+  position: relative;
+  width: min(340px, 88vw);
+  height: 220px;
+  background-color: var(--papel-envelope);
+  border-radius: 6px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+  margin: 0 auto;
+}
+
+.envelope-aba {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: calc(min(340px, 88vw) / 2) solid transparent;
+  border-right: calc(min(340px, 88vw) / 2) solid transparent;
+  border-top: 122px solid #E3DAC6;
+  transform-origin: top center;
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+  z-index: 4;
+}
+
+.envelope-carta-previa {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 14px;
+  height: 185px;
+  background-color: var(--off-white);
+  border: 1px solid var(--dourado);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 2;
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.previa-texto {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--azul-poeira);
+  font-size: 1rem;
+}
+
+.previa-nomes {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 2.3rem;
+  color: var(--azul-marinho);
+}
+
+.envelope-bolso {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.envelope-bolso::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: calc(min(340px, 88vw) / 2) solid #E8E0CE;
+  border-right: calc(min(340px, 88vw) / 2) solid #E8E0CE;
+  border-top: 112px solid transparent;
+  border-bottom: 108px solid var(--off-white);
+}
+
+.selo-cera {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #243D63, var(--azul-marinho) 70%, var(--azul-marinho-escuro));
+  border: 2px solid var(--dourado);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38), inset 0 0 8px rgba(191, 160, 101, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.selo-cera span {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: var(--dourado);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.envelope-wrapper:hover .selo-cera {
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.aviso-toque {
+  margin-top: 1.4rem;
+  color: var(--off-white);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  animation: pulsar 1.8s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+.envelope-wrapper.aberto .selo-cera {
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+}
+
+.envelope-wrapper.aberto .envelope-aba {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.aberto .envelope-carta-previa {
+  transform: translateY(-95px);
+}
+
+/* ==========================================
+   CAPA TRANSLÚCIDA SOBRE A FOTO DO CASAL
+   ========================================== */
+.hero {
+  background: transparent;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.2rem;
+}
+
+/* Ajuste o último número do rgba (0.46) para deixar a foto mais ou menos visível */
+.carta-moldura {
+  background-color: rgba(22, 38, 62, 0.46);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 2px solid var(--dourado);
+  outline: 6px solid rgba(248, 245, 238, 0.16);
+  max-width: 640px;
+  width: 100%;
+  padding: 3rem 1.8rem;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.frase-topo {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--dourado-claro);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.nomes-casal {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(3.2rem, 8vw, 4.8rem);
+  font-weight: 400;
+  color: var(--branco);
+  line-height: 1.15;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+}
+
+.divisor-dourado {
+  width: 90px;
+  height: 2px;
+  background-color: var(--dourado);
+  margin: 1.2rem auto;
+}
+
+.data-destaque {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--off-white);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* CONTADOR */
+.contador {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.contador div {
+  background: rgba(14, 25, 43, 0.62);
+  border: 1px solid rgba(191, 160, 101, 0.65);
+  min-width: 72px;
+  padding: 0.7rem 0.5rem;
+  border-radius: 4px;
+}
+
+.contador span {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--branco);
+  line-height: 1;
+}
+
+.contador small {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--dourado-claro);
+  letter-spacing: 0.05em;
+}
+
+/* BOTÕES */
+.atalhos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn-primario,
+.btn-dourado,
+.btn-outline,
+.btn-whatsapp {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.75rem 1.3rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.btn-primario {
+  background-color: var(--azul-marinho);
+  color: var(--branco);
+}
+
+.btn-dourado {
+  background-color: var(--dourado);
+  color: var(--branco);
+}
+
+.btn-dourado:hover {
+  background-color: var(--dourado-escuro);
+}
+
+.btn-outline {
+  border: 1px solid var(--off-white);
+  color: var(--off-white);
+  background: rgba(14, 25, 43, 0.35);
+}
+
+.btn-outline:hover {
+  background: var(--off-white);
+  color: var(--azul-marinho);
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: var(--branco);
+  text-align: center;
+  margin-top: 0.8rem;
+}
+
+.largura-total {
+  width: 100%;
+}
+
+/* ==========================================
+   SEÇÕES SOBRE A FOTO DE FUNDO
+   ========================================== */
+.secao {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 4.5rem 1.2rem;
+  text-align: center;
+}
+
+.titulo-secao {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  color: var(--branco);
+  margin-bottom: 0.6rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.subtitulo-secao {
+  color: var(--off-white);
+  max-width: 640px;
+  margin: 0 auto 2rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Seção de Presentes com fundo claro translúcido (vidro fosco) */
+.secao-clara {
+  background-color: rgba(248, 245, 238, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  max-width: 100%;
+  border-top: 1px solid rgba(191, 160, 101, 0.45);
+  border-bottom: 1px solid rgba(191, 160, 101, 0.45);
+}
+
+.secao-clara > * {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.secao-clara .titulo-secao {
+  color: var(--azul-marinho);
+  text-shadow: none;
+}
+
+.secao-clara .subtitulo-secao {
+  color: var(--suave);
+  text-shadow: none;
+}
+
+.card-info {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(191, 160, 101, 0.55);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.card-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: var(--azul-marinho);
+  margin-bottom: 0.4rem;
+}
+
+.card-info .horario {
+  color: var(--azul-poeira);
+  font-weight: 700;
+  margin: 0.6rem 0 1.4rem;
+}
+
+/* FILTROS E GRADE DE PRESENTES */
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.filtro-btn {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--azul-marinho);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--azul-marinho);
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.filtro-btn.ativo {
+  background: var(--azul-marinho);
+  color: var(--branco);
+}
+
+.grade-presentes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1.4rem;
+}
+
+.card-presente {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(191, 160, 101, 0.45);
+  border-radius: 6px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  box-shadow: 0 6px 18px rgba(22, 38, 62, 0.08);
+}
+
+.card-presente.indisponivel {
+  opacity: 0.62;
+}
+
+.badge-categoria {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--azul-poeira);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.card-presente h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  color: var(--azul-marinho);
+  margin-bottom: 0.35rem;
+}
+
+.card-presente .descricao {
+  font-size: 0.88rem;
+  color: var(--suave);
+  margin-bottom: 1rem;
+}
+
+.card-presente .preco {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--azul-marinho);
+  margin-bottom: 0.9rem;
+}
+
+.selo-escolhido {
+  display: inline-block;
+  background: var(--azul-poeira);
+  color: var(--branco);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+  border-radius: 4px;
+  text-align: center;
+}
+
+/* ==========================================
+   RSVP INTELIGENTE POR FAMÍLIA
+   ========================================== */
+.formulario {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 2rem 1.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(191, 160, 101, 0.55);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.formulario label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--azul-marinho);
+}
+
+.formulario input[type="text"],
+.formulario textarea {
+  padding: 0.7rem;
+  border: 1px solid #CFD6DC;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.busca-linha {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sugestoes-familias {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.btn-sugestao-familia {
+  background: var(--off-white);
+  border: 1px solid var(--dourado);
+  color: var(--azul-marinho);
+  padding: 0.65rem 0.9rem;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.btn-sugestao-familia:hover {
+  background: #ECE5D5;
+}
+
+.titulo-familia {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  color: var(--azul-marinho);
+  margin-bottom: 0.2rem;
+}
+
+.instrucao-familia {
+  font-size: 0.88rem;
+  color: var(--suave);
+  margin-bottom: 0.8rem;
+}
+
+.lista-membros {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.item-membro {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--off-white);
+  padding: 0.7rem 0.9rem;
+  border-radius: 4px;
+  border: 1px solid rgba(191, 160, 101, 0.35);
+  cursor: pointer;
+}
+
+.item-membro input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--azul-marinho);
+  cursor: pointer;
+}
+
+.feedback {
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  color: var(--azul-marinho);
+}
+
+.feedback-sucesso {
+  color: #1E7E34;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  min-height: 1.2rem;
+}
+
+/* MODAL */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 25, 43, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 999;
+}
+
+.modal-fundo.aberto {
+  display: flex;
+}
+
+.modal-caixa {
+  background: var(--branco);
+  max-width: 460px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.8rem;
+  border-radius: 8px;
+  border-top: 4px solid var(--dourado);
+  position: relative;
+  text-align: left;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: var(--suave);
+  cursor: pointer;
+}
+
+.modal-preco {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--azul-marinho);
+  margin: 0.3rem 0 1rem;
+}
+
+.bloco-pix textarea {
+  width: 100%;
+  font-size: 0.78rem;
+  padding: 0.6rem;
+  border: 1px solid #CFD6DC;
+  border-radius: 4px;
+  margin: 0.5rem 0 0.7rem;
+  resize: none;
+  background: var(--off-white);
+}
+
+.linha-suave {
+  border: none;
+  border-top: 1px solid #E5E8EC;
+  margin: 1rem 0;
+}
+
+.instrucao-reserva {
+  font-size: 0.85rem;
+  color: var(--texto);
+  margin-bottom: 0.6rem;
+}
+
+.link-secundario {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: var(--azul-poeira);
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
+
+.reserva-linha {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reserva-linha input {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid #CFD6DC;
+  border-radius: 4px;
+}
+
+.rodape {
+  background: rgba(14, 25, 43, 0.92);
+  color: var(--off-white);
+  text-align: center;
+  padding: 1.4rem;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(191, 160, 101, 0.35);
+}
+
+@media (max-width: 520px) {
+  .carta-moldura {
+    padding: 2.2rem 1.1rem;
+  }
+  .busca-linha,
+  .reserva-linha {
+    flex-direction: column;
+  }
+}

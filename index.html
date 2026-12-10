@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arthur &amp; Alícia — 29 de Maio de 2027</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bloqueado">
+
+  <!-- TELA DE ABERTURA: ENVELOPE INTERATIVO -->
+  <div id="tela-envelope" class="tela-envelope">
+    <div class="envelope-wrapper" id="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir convite de casamento">
+      <div class="envelope-corpo">
+        <!-- Aba superior que gira ao clicar -->
+        <div class="envelope-aba"></div>
+
+        <!-- Cartão interno que sobe -->
+        <div class="envelope-carta-previa">
+          <p class="previa-texto">Convite Especial</p>
+          <p class="previa-nomes">Arthur &amp; Alícia</p>
+        </div>
+
+        <!-- Bolso frontal do envelope -->
+        <div class="envelope-bolso"></div>
+
+        <!-- Selo de cera azul-marinho com A&A -->
+        <div class="selo-cera">
+          <span>A&amp;A</span>
+        </div>
+      </div>
+      <p class="aviso-toque">Toque no selo para abrir o convite</p>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL DO SITE -->
+  <div id="conteudo-site" class="conteudo-site">
+
+    <!-- CAPA ESTILO CARTA -->
+    <header class="hero">
+      <div class="carta-moldura">
+        <p class="frase-topo">
+        “O que Deus uniu, que homem nenhum separe”
+        <span class="referencia-biblica">Mt 19:6</span>
+      </p>
+      <h1 class="nomes-casal">
+        Arthur <span class="e-comercial">&amp;</span> Alícia
+      </h1>
+        <div class="divisor-dourado"></div>
+        <p class="data-destaque">29 de Maio de 2027 • Sábado</p>
+
+        <!-- Contagem Regressiva -->
+        <div class="contador" id="contador">
+          <div><span id="dias">00</span><small>Dias</small></div>
+          <div><span id="horas">00</span><small>Horas</small></div>
+          <div><span id="minutos">00</span><small>Min</small></div>
+          <div><span id="segundos">00</span><small>Seg</small></div>
+        </div>
+
+        <nav class="atalhos">
+          <a href="#evento" class="btn-outline">Localização</a>
+          <a href="#presentes" class="btn-dourado">Lista de Presentes</a>
+          <a href="#rsvp" class="btn-outline">Confirmar Presença</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- DETALHES DO EVENTO -->
+      <section id="evento" class="secao">
+        <h2 class="titulo-secao">Cerimônia &amp; Recepção</h2>
+        <p class="subtitulo-secao">
+          Será uma alegria imensa celebrar o início da nossa nova jornada ao lado de quem amamos.
+        </p>
+
+        <div class="card-info">
+          <h3>Espaço da Celebração</h3>
+          <p>Água Azul — Guarulhos, SP</p>
+          <p class="horario">Sábado, 29 de Maio de 2027 • às 11h00</p>
+          <a href="https://maps.google.com/?q=Agua+Azul+Guarulhos+SP" target="_blank" rel="noopener" class="btn-primario">
+            Abrir no Google Maps
+          </a>
+        </div>
+      </section>
+
+      <!-- VITRINE DE PRESENTES (CASA + LUA DE MEL) -->
+      <section id="presentes" class="secao secao-clara">
+        <h2 class="titulo-secao">Lista de Presentes</h2>
+        <p class="subtitulo-secao">
+          Para facilitar nossa organização e realizar nossa lua de mel, os presentes podem ser enviados via Pix (sem taxas). Nos itens da casa, você também pode optar pela entrega física se preferir.
+        </p>
+
+        <div class="filtros" role="tablist">
+          <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+          <button class="filtro-btn" data-filtro="casa">Para Nossa Casa</button>
+          <button class="filtro-btn" data-filtro="viagem">Lua de Mel</button>
+        </div>
+
+        <div class="grade-presentes" id="lista-presentes"></div>
+      </section>
+
+      <!-- CONFIRMAÇÃO DE PRESENÇA POR FAMÍLIA (RSVP) -->
+      <section id="rsvp" class="secao">
+        <h2 class="titulo-secao">Confirme sua Presença</h2>
+        <p class="subtitulo-secao">
+          Digite seu nome abaixo para localizar o convite da sua família e confirmar quem poderá comparecer até <strong>30 de Abril de 2027</strong>.
+        </p>
+
+        <div class="formulario">
+          <label for="busca-convidado">Digite seu nome ou sobrenome</label>
+          <div class="busca-linha">
+            <input type="text" id="busca-convidado" placeholder="Ex: Maria Silva ou Tio Joca" autocomplete="off" />
+            <button type="button" id="btn-buscar-familia" class="btn-primario">Buscar Convite</button>
+          </div>
+
+          <!-- Lista de resultados caso haja mais de uma família parecida -->
+          <div id="sugestoes-familias" class="sugestoes-familias"></div>
+
+          <!-- Painel exibido após encontrar a família -->
+          <form id="form-rsvp" class="painel-familia" style="display: none;">
+            <hr class="linha-suave" />
+            <h3 id="titulo-familia" class="titulo-familia"></h3>
+            <p class="instrucao-familia">Marque abaixo os convidados desta família que irão ao casamento:</p>
+
+            <div id="lista-membros-familia" class="lista-membros"></div>
+
+            <label for="rsvp-mensagem">Recado para os noivos (opcional)</label>
+            <textarea id="rsvp-mensagem" rows="3" placeholder="Deixe uma mensagem carinhosa para Arthur e Alícia..."></textarea>
+
+            <button type="submit" class="btn-dourado largura-total" id="btn-enviar-rsvp">
+              Salvar Confirmação da Família
+            </button>
+          </form>
+
+          <p id="rsvp-feedback" class="feedback"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Arthur &amp; Alícia • 29 de Maio de 2027</p>
+    </footer>
+  </div>
+
+  <!-- MODAL DE PRESENTE (PIX + OPÇÃO FÍSICA) -->
+  <div id="modal-presente" class="modal-fundo" aria-hidden="true">
+    <div class="modal-caixa">
+      <button class="modal-fechar" id="fechar-modal" aria-label="Fechar">&times;</button>
+
+      <span id="modal-categoria" class="badge-categoria"></span>
+      <h3 id="modal-titulo"></h3>
+      <p id="modal-valor" class="modal-preco"></p>
+
+      <div class="bloco-pix">
+        <p class="instrucao-pix">Copie o código <strong>Pix Copia e Cola</strong> abaixo e cole no app do seu banco:</p>
+        <textarea id="modal-pix-codigo" readonly rows="3"></textarea>
+        <button id="btn-copiar-pix" class="btn-dourado largura-total">Copiar Código Pix</button>
+        <p id="pix-copiado-msg" class="feedback-sucesso"></p>
+      </div>
+
+      <div id="bloco-reserva-casa" class="bloco-reserva" style="display: none;">
+        <hr class="linha-suave" />
+        <p class="instrucao-reserva">
+          Escolheu presentear este item (via Pix ou compra física)? Registre seu nome para marcarmos como <strong>já presenteado</strong>:
+        </p>
+        <a id="modal-link-loja" href="#" target="_blank" rel="noopener" class="link-secundario">
+          Ver sugestão do produto físico na loja
+        </a>
+        <div class="reserva-linha">
+          <input type="text" id="input-nome-presenteador" placeholder="Seu nome" />
+          <button id="btn-reservar-item" class="btn-primario">Marcar como escolhido</button>
+        </div>
+        <p id="reserva-feedback" class="feedback"></p>
+      </div>
+
+      <a id="btn-whatsapp-aviso" href="#" target="_blank" rel="noopener" class="btn-whatsapp largura-total">
+        Avisar os noivos no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
