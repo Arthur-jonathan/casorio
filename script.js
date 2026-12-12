@@ -2,9 +2,9 @@
 // 1. CONFIGURAÇÕES PRINCIPAIS
 // ==========================================
 const CONFIG = {
-  dataCasamento: "2027-05-29T11:00:00",
-  whatsappNoivos: "5511999999999", // Troque pelo seu WhatsApp real (DDI + DDD + Número, só números)
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxX_trUv9g2F6ySMcuIZjkiwt-L9RFTPauTTJaXWJesixGqqlbUtoIWBPf3uauhOgW3pw/exec"
+  dataCasamento: "2027-05-29T11:11:00",
+  whatsappNoivos: "5511993821178",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwo2ilHfM2F2_uHadt9EpRWop_5hjLgN55QydrQNlCCQbQQa3exQ_gJ8zcFULmDV5AzxA/exec"
 };
 
 // ==========================================
