@@ -144,6 +144,7 @@ function selecionarFamilia(familia) {
   titulo.textContent = familia.nomeFamilia;
   listaMembros.innerHTML = "";
 
+  // Checkboxes dos integrantes oficiais da família
   familia.membros.forEach((membro, index) => {
     const label = document.createElement("label");
     label.className = "item-membro";
@@ -163,78 +164,50 @@ function selecionarFamilia(familia) {
     listaMembros.appendChild(label);
   });
 
+  // Opção extra: avisar que está faltando alguém (sem name="membro" para não misturar com a contagem)
+  const labelFalta = document.createElement("label");
+  labelFalta.className = "item-membro item-falta-alguem";
+
+  const checkFalta = document.createElement("input");
+  checkFalta.type = "checkbox";
+  checkFalta.id = "check-falta-alguem";
+
+  const spanFalta = document.createElement("span");
+  spanFalta.textContent = "Está faltando alguém da minha família";
+
+  labelFalta.appendChild(checkFalta);
+  labelFalta.appendChild(spanFalta);
+  listaMembros.appendChild(labelFalta);
+
+  // Campo que só aparece quando a checkbox acima é marcada
+  const boxSugestao = document.createElement("div");
+  boxSugestao.id = "box-sugestao-faltante";
+  boxSugestao.className = "box-sugestao-faltante";
+  boxSugestao.style.display = "none";
+  boxSugestao.innerHTML = `
+    <label for="input-sugestao-faltante">Quem está faltando? (Nome e parentesco)</label>
+    <input
+      type="text"
+      id="input-sugestao-faltante"
+      placeholder="Ex.: Maria (filha) ou João (acompanhante)"
+      maxlength="180"
+    />
+    <small>O aviso será enviado aos noivos para conferência e atualização da lista.</small>
+  `;
+  listaMembros.appendChild(boxSugestao);
+
+  checkFalta.addEventListener("change", () => {
+    const input = document.getElementById("input-sugestao-faltante");
+    boxSugestao.style.display = checkFalta.checked ? "block" : "none";
+    if (checkFalta.checked) {
+      input.focus();
+    } else {
+      input.value = "";
+    }
+  });
+
   painel.style.display = "block";
 }
-
-async function buscarFamilia() {
-  const termo = document.getElementById("busca-convidado").value.trim();
-  const sugestoesDiv = document.getElementById("sugestoes-familias");
-  const painel = document.getElementById("form-rsvp");
-  const feedback = document.getElementById("rsvp-feedback");
-  const btnBuscar = document.getElementById("btn-buscar-familia");
-
-  sugestoesDiv.innerHTML = "";
-  painel.style.display = "none";
-  familiaAtual = null;
-  feedback.textContent = "";
-
-  if (termo.length < 3) {
-    feedback.textContent = "Digite pelo menos 3 letras do seu nome.";
-    return;
-  }
-
-  btnBuscar.disabled = true;
-  feedback.textContent = "Buscando seu nome na lista...";
-
-  try {
-    const resposta = await fetch(
-      `${CONFIG.appsScriptUrl}?acao=buscar_familia&termo=${encodeURIComponent(termo)}`
-    );
-    const dados = await resposta.json();
-
-    if (!dados.ok) {
-      feedback.textContent = dados.erro || "Erro ao consultar a lista.";
-      return;
-    }
-
-    const encontradas = dados.familias || [];
-
-    if (encontradas.length === 0) {
-      feedback.textContent = "Nome não localizado na lista. Verifique a grafia ou fale com os noivos.";
-      return;
-    }
-
-    feedback.textContent = "";
-
-    if (encontradas.length === 1) {
-      selecionarFamilia(encontradas[0]);
-      return;
-    }
-
-    encontradas.forEach(fam => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-sugestao-familia";
-      btn.textContent = `${fam.nomeFamilia} (${fam.membros.join(", ")})`;
-      btn.addEventListener("click", () => selecionarFamilia(fam));
-      sugestoesDiv.appendChild(btn);
-    });
-  } catch (erro) {
-    console.error("Erro ao buscar família:", erro);
-    feedback.textContent = "Não foi possível consultar a lista agora. Tente novamente em instantes.";
-  } finally {
-    btnBuscar.disabled = false;
-  }
-}
-
-document.getElementById("btn-buscar-familia").addEventListener("click", buscarFamilia);
-document.getElementById("busca-convidado").addEventListener("keydown", e => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    buscarFamilia();
-  }
-});
-
 document.getElementById("form-rsvp").addEventListener("submit", async e => {
   e.preventDefault();
   if (!familiaAtual) return;
@@ -255,6 +228,18 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
   const botao = document.getElementById("btn-enviar-rsvp");
   const recado = document.getElementById("rsvp-mensagem").value.trim();
 
+  const checkFalta = document.getElementById("check-falta-alguem");
+  const inputSugestao = document.getElementById("input-sugestao-faltante");
+  const faltaAlguem = checkFalta ? checkFalta.checked : false;
+  const sugestaoFaltante = (faltaAlguem && inputSugestao) ? inputSugestao.value.trim() : "";
+
+  // Impede enviar marcado sem dizer quem faltou
+  if (faltaAlguem && !sugestaoFaltante) {
+    feedback.textContent = "Informe quem está faltando no campo acima antes de salvar.";
+    inputSugestao.focus();
+    return;
+  }
+
   botao.disabled = true;
   feedback.textContent = "Registrando confirmação...";
 
@@ -268,7 +253,8 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
         nomeFamilia: familiaAtual.nomeFamilia,
         confirmados,
         naoVao,
-        recado
+        recado,
+        sugestaoFaltante
       })
     });
 
@@ -278,7 +264,9 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
       return;
     }
 
-    feedback.textContent = `Confirmação salva! (${confirmados.length} confirmado(s) em ${familiaAtual.nomeFamilia}).`;
+    feedback.textContent = sugestaoFaltante
+      ? `Confirmação e aviso de convidado faltante enviados! (${confirmados.length} confirmado(s) em ${familiaAtual.nomeFamilia}).`
+      : `Confirmação salva! (${confirmados.length} confirmado(s) em ${familiaAtual.nomeFamilia}).`;
   } catch (erro) {
     console.error("Erro ao salvar RSVP:", erro);
     feedback.textContent = "Não foi possível enviar agora. Tente novamente em instantes.";

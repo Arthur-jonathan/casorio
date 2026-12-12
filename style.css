@@ -765,4 +765,41 @@ body.bloqueado {
   .reserva-linha {
     flex-direction: column;
   }
+.item-falta-alguem {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(191, 160, 101, 0.5);
+  color: #16263E;
+  font-weight: 500;
+}
+
+.box-sugestao-faltante {
+  margin-top: 10px;
+  padding: 12px;
+  background: #F8F5EE;
+  border: 1px solid rgba(191, 160, 101, 0.6);
+  border-radius: 8px;
+}
+
+.box-sugestao-faltante label {
+  display: block;
+  font-size: 0.9rem;
+  color: #16263E;
+  margin-bottom: 6px;
+}
+
+.box-sugestao-faltante input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #BFA065;
+  border-radius: 6px;
+  box-sizing: border-box;
+  margin-bottom: 6px;
+}
+
+.box-sugestao-faltante small {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
 }
