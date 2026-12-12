@@ -164,7 +164,7 @@ function selecionarFamilia(familia) {
     listaMembros.appendChild(label);
   });
 
-  // Opção extra: avisar que está faltando alguém (sem name="membro" para não misturar com a contagem)
+  // Opção extra: avisar que está faltando alguém
   const labelFalta = document.createElement("label");
   labelFalta.className = "item-membro item-falta-alguem";
 
@@ -208,6 +208,76 @@ function selecionarFamilia(familia) {
 
   painel.style.display = "block";
 }
+
+async function buscarFamilia() {
+  const termo = document.getElementById("busca-convidado").value.trim();
+  const sugestoesDiv = document.getElementById("sugestoes-familias");
+  const painel = document.getElementById("form-rsvp");
+  const feedback = document.getElementById("rsvp-feedback");
+  const btnBuscar = document.getElementById("btn-buscar-familia");
+
+  sugestoesDiv.innerHTML = "";
+  painel.style.display = "none";
+  familiaAtual = null;
+  feedback.textContent = "";
+
+  if (termo.length < 3) {
+    feedback.textContent = "Digite pelo menos 3 letras do seu nome.";
+    return;
+  }
+
+  btnBuscar.disabled = true;
+  feedback.textContent = "Buscando seu nome na lista...";
+
+  try {
+    const resposta = await fetch(
+      `${CONFIG.appsScriptUrl}?acao=buscar_familia&termo=${encodeURIComponent(termo)}`
+    );
+    const dados = await resposta.json();
+
+    if (!dados.ok) {
+      feedback.textContent = dados.erro || "Erro ao consultar a lista.";
+      return;
+    }
+
+    const encontradas = dados.familias || [];
+
+    if (encontradas.length === 0) {
+      feedback.textContent = "Nome não localizado na lista. Verifique a grafia ou fale com os noivos.";
+      return;
+    }
+
+    feedback.textContent = "";
+
+    if (encontradas.length === 1) {
+      selecionarFamilia(encontradas[0]);
+      return;
+    }
+
+    encontradas.forEach(fam => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-sugestao-familia";
+      btn.textContent = `${fam.nomeFamilia} (${fam.membros.join(", ")})`;
+      btn.addEventListener("click", () => selecionarFamilia(fam));
+      sugestoesDiv.appendChild(btn);
+    });
+  } catch (erro) {
+    console.error("Erro ao buscar família:", erro);
+    feedback.textContent = "Não foi possível consultar a lista agora. Tente novamente em instantes.";
+  } finally {
+    btnBuscar.disabled = false;
+  }
+}
+
+document.getElementById("btn-buscar-familia").addEventListener("click", buscarFamilia);
+document.getElementById("busca-convidado").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    buscarFamilia();
+  }
+});
+
 document.getElementById("form-rsvp").addEventListener("submit", async e => {
   e.preventDefault();
   if (!familiaAtual) return;
@@ -233,7 +303,6 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
   const faltaAlguem = checkFalta ? checkFalta.checked : false;
   const sugestaoFaltante = (faltaAlguem && inputSugestao) ? inputSugestao.value.trim() : "";
 
-  // Impede enviar marcado sem dizer quem faltou
   if (faltaAlguem && !sugestaoFaltante) {
     feedback.textContent = "Informe quem está faltando no campo acima antes de salvar.";
     inputSugestao.focus();

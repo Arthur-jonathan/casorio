@@ -68,7 +68,7 @@ body.bloqueado {
   inset: 0;
   background:
     linear-gradient(rgba(14, 25, 43, 0.72), rgba(14, 25, 43, 0.84)),
-    url("fundo-casal.jpg") center 32% / cover no-repeat;
+    url("img/fundo-casal.jpeg") center 32% / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -236,7 +236,6 @@ body.bloqueado {
   padding: 2.5rem 1.2rem;
 }
 
-/* Ajuste o último número do rgba (0.46) para deixar a foto mais ou menos visível */
 .carta-moldura {
   background-color: rgba(22, 38, 62, 0.46);
   backdrop-filter: blur(4px);
@@ -405,7 +404,6 @@ body.bloqueado {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
 }
 
-/* Seção de Presentes com fundo claro translúcido (vidro fosco) */
 .secao-clara {
   background-color: rgba(248, 245, 238, 0.88);
   backdrop-filter: blur(8px);
@@ -644,6 +642,43 @@ body.bloqueado {
   cursor: pointer;
 }
 
+.item-falta-alguem {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(191, 160, 101, 0.5);
+  color: var(--azul-marinho);
+  font-weight: 500;
+}
+
+.box-sugestao-faltante {
+  margin-top: 6px;
+  padding: 12px;
+  background: var(--off-white);
+  border: 1px solid rgba(191, 160, 101, 0.6);
+  border-radius: 8px;
+}
+
+.box-sugestao-faltante label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--azul-marinho);
+  margin-bottom: 6px;
+}
+
+.box-sugestao-faltante input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--dourado);
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.box-sugestao-faltante small {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
 .feedback {
   font-size: 0.9rem;
   margin-top: 0.4rem;
@@ -765,41 +800,4 @@ body.bloqueado {
   .reserva-linha {
     flex-direction: column;
   }
-.item-falta-alguem {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(191, 160, 101, 0.5);
-  color: #16263E;
-  font-weight: 500;
-}
-
-.box-sugestao-faltante {
-  margin-top: 10px;
-  padding: 12px;
-  background: #F8F5EE;
-  border: 1px solid rgba(191, 160, 101, 0.6);
-  border-radius: 8px;
-}
-
-.box-sugestao-faltante label {
-  display: block;
-  font-size: 0.9rem;
-  color: #16263E;
-  margin-bottom: 6px;
-}
-
-.box-sugestao-faltante input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #BFA065;
-  border-radius: 6px;
-  box-sizing: border-box;
-  margin-bottom: 6px;
-}
-
-.box-sugestao-faltante small {
-  display: block;
-  font-size: 0.78rem;
-  opacity: 0.8;
-}
 }
