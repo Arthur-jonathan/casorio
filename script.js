@@ -3,8 +3,8 @@
 // ==========================================
 const CONFIG = {
   dataCasamento: "2027-05-29T11:00:00",
-  whatsappNoivos: "5511999999999", // DDI + DDD + Número (só números)
-  appsScriptUrl: "" // URL do Google Apps Script quando conectar a planilha
+  whatsappNoivos: "5511999999999", // Troque pelo seu WhatsApp real (DDI + DDD + Número, só números)
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxX_trUv9g2F6ySMcuIZjkiwt-L9RFTPauTTJaXWJesixGqqlbUtoIWBPf3uauhOgW3pw/exec"
 };
 
 // ==========================================
@@ -17,7 +17,6 @@ function abrirConvite() {
   if (envelopeWrapper.classList.contains("aberto")) return;
   envelopeWrapper.classList.add("aberto");
 
-  // Aguarda a aba abrir e a carta subir antes de revelar o site
   setTimeout(() => {
     telaEnvelope.classList.add("oculto");
     document.body.classList.remove("bloqueado");
@@ -30,39 +29,7 @@ envelopeWrapper.addEventListener("keydown", e => {
 });
 
 // ==========================================
-// 3. LISTA DE FAMÍLIAS E CONVIDADOS ESTIPULADOS
-// Cadastre aqui cada família e exatamente quem está convidado
-// ==========================================
-const familiasConvidados = [
-  {
-    id: "fam-1",
-    nomeFamilia: "Família do Tio Joca e Tia Mônica",
-    membros: ["Tio Joca", "Tia Mônica"]
-  },
-  {
-    id: "fam-2",
-    nomeFamilia: "Família da Tia Adália",
-    membros: ["Tia Adália"]
-  },
-  {
-    id: "fam-3",
-    nomeFamilia: "Daniel e Larissa",
-    membros: ["Daniel", "Larissa Facioli"]
-  },
-  {
-    id: "fam-4",
-    nomeFamilia: "Leandro e Vitória",
-    membros: ["Leandro", "Vitória"]
-  },
-  {
-    id: "fam-5",
-    nomeFamilia: "Patrick e Acompanhante",
-    membros: ["Patrick", "Acompanhante do Patrick"]
-  }
-];
-
-// ==========================================
-// 4. LISTA DE PRESENTES (CASA + LUA DE MEL)
+// 3. LISTA DE PRESENTES (CASA + LUA DE MEL)
 // ==========================================
 const presentes = [
   {
@@ -139,7 +106,7 @@ let itemSelecionado = null;
 let familiaAtual = null;
 
 // ==========================================
-// 5. CONTAGEM REGRESSIVA (29 DE MAIO DE 2027)
+// 4. CONTAGEM REGRESSIVA (29 DE MAIO DE 2027)
 // ==========================================
 function atualizarContador() {
   const destino = new Date(CONFIG.dataCasamento).getTime();
@@ -162,16 +129,8 @@ setInterval(atualizarContador, 1000);
 atualizarContador();
 
 // ==========================================
-// 6. BUSCA E CONFIRMAÇÃO POR FAMÍLIA (RSVP)
+// 5. BUSCA E CONFIRMAÇÃO POR FAMÍLIA (GOOGLE PLANILHAS)
 // ==========================================
-function normalizarTexto(texto) {
-  return texto
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-}
-
 function selecionarFamilia(familia) {
   familiaAtual = familia;
   document.getElementById("sugestoes-familias").innerHTML = "";
@@ -180,6 +139,7 @@ function selecionarFamilia(familia) {
   const painel = document.getElementById("form-rsvp");
   const titulo = document.getElementById("titulo-familia");
   const listaMembros = document.getElementById("lista-membros-familia");
+  const statusSalvo = familia.statusMembros || {};
 
   titulo.textContent = familia.nomeFamilia;
   listaMembros.innerHTML = "";
@@ -187,56 +147,84 @@ function selecionarFamilia(familia) {
   familia.membros.forEach((membro, index) => {
     const label = document.createElement("label");
     label.className = "item-membro";
-    label.innerHTML = `
-      <input type="checkbox" name="membro" value="${membro}" id="membro-${index}" checked />
-      <span>${membro}</span>
-    `;
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = "membro";
+    checkbox.value = membro;
+    checkbox.id = `membro-${index}`;
+    checkbox.checked = statusSalvo[membro] !== "NÃO VAI";
+
+    const span = document.createElement("span");
+    span.textContent = membro;
+
+    label.appendChild(checkbox);
+    label.appendChild(span);
     listaMembros.appendChild(label);
   });
 
   painel.style.display = "block";
 }
 
-function buscarFamilia() {
-  const termo = normalizarTexto(document.getElementById("busca-convidado").value);
+async function buscarFamilia() {
+  const termo = document.getElementById("busca-convidado").value.trim();
   const sugestoesDiv = document.getElementById("sugestoes-familias");
   const painel = document.getElementById("form-rsvp");
   const feedback = document.getElementById("rsvp-feedback");
+  const btnBuscar = document.getElementById("btn-buscar-familia");
 
   sugestoesDiv.innerHTML = "";
   painel.style.display = "none";
+  familiaAtual = null;
   feedback.textContent = "";
 
-  if (termo.length < 2) {
-    feedback.textContent = "Digite pelo menos 2 letras do seu nome.";
+  if (termo.length < 3) {
+    feedback.textContent = "Digite pelo menos 3 letras do seu nome.";
     return;
   }
 
-  const encontradas = familiasConvidados.filter(fam => {
-    const bateNomeFamilia = normalizarTexto(fam.nomeFamilia).includes(termo);
-    const bateAlgumMembro = fam.membros.some(m => normalizarTexto(m).includes(termo));
-    return bateNomeFamilia || bateAlgumMembro;
-  });
+  btnBuscar.disabled = true;
+  feedback.textContent = "Buscando seu nome na lista...";
 
-  if (encontradas.length === 0) {
-    feedback.textContent = "Nome não localizado na lista. Verifique a grafia ou fale com os noivos.";
-    return;
+  try {
+    const resposta = await fetch(
+      `${CONFIG.appsScriptUrl}?acao=buscar_familia&termo=${encodeURIComponent(termo)}`
+    );
+    const dados = await resposta.json();
+
+    if (!dados.ok) {
+      feedback.textContent = dados.erro || "Erro ao consultar a lista.";
+      return;
+    }
+
+    const encontradas = dados.familias || [];
+
+    if (encontradas.length === 0) {
+      feedback.textContent = "Nome não localizado na lista. Verifique a grafia ou fale com os noivos.";
+      return;
+    }
+
+    feedback.textContent = "";
+
+    if (encontradas.length === 1) {
+      selecionarFamilia(encontradas[0]);
+      return;
+    }
+
+    encontradas.forEach(fam => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-sugestao-familia";
+      btn.textContent = `${fam.nomeFamilia} (${fam.membros.join(", ")})`;
+      btn.addEventListener("click", () => selecionarFamilia(fam));
+      sugestoesDiv.appendChild(btn);
+    });
+  } catch (erro) {
+    console.error("Erro ao buscar família:", erro);
+    feedback.textContent = "Não foi possível consultar a lista agora. Tente novamente em instantes.";
+  } finally {
+    btnBuscar.disabled = false;
   }
-
-  if (encontradas.length === 1) {
-    selecionarFamilia(encontradas[0]);
-    return;
-  }
-
-  // Se encontrar mais de uma família parecida, mostra botões para escolher
-  encontradas.forEach(fam => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-sugestao-familia";
-    btn.textContent = `${fam.nomeFamilia} (${fam.membros.join(", ")})`;
-    btn.addEventListener("click", () => selecionarFamilia(fam));
-    sugestoesDiv.appendChild(btn);
-  });
 }
 
 document.getElementById("btn-buscar-familia").addEventListener("click", buscarFamilia);
@@ -265,28 +253,34 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
 
   const feedback = document.getElementById("rsvp-feedback");
   const botao = document.getElementById("btn-enviar-rsvp");
-
-  const payload = {
-    tipo: "rsvp",
-    nome: `${familiaAtual.nomeFamilia} | Confirmados: ${confirmados.join(", ") || "Nenhum"}`,
-    comparece: confirmados.length > 0 ? "Sim" : "Nao",
-    acompanhantes: confirmados.length,
-    mensagem: `Ausentes: ${naoVao.join(", ") || "Nenhum"} | Recado: ${document.getElementById("rsvp-mensagem").value.trim()}`
-  };
+  const recado = document.getElementById("rsvp-mensagem").value.trim();
 
   botao.disabled = true;
   feedback.textContent = "Registrando confirmação...";
 
   try {
-    if (CONFIG.appsScriptUrl) {
-      await fetch(CONFIG.appsScriptUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
+    const resposta = await fetch(CONFIG.appsScriptUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        acao: "salvar_rsvp",
+        idFamilia: familiaAtual.id,
+        nomeFamilia: familiaAtual.nomeFamilia,
+        confirmados,
+        naoVao,
+        recado
+      })
+    });
+
+    const dados = await resposta.json();
+    if (!dados.ok) {
+      feedback.textContent = dados.erro || "Não foi possível salvar agora.";
+      return;
     }
+
     feedback.textContent = `Confirmação salva! (${confirmados.length} confirmado(s) em ${familiaAtual.nomeFamilia}).`;
   } catch (erro) {
+    console.error("Erro ao salvar RSVP:", erro);
     feedback.textContent = "Não foi possível enviar agora. Tente novamente em instantes.";
   } finally {
     botao.disabled = false;
@@ -294,7 +288,7 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
 });
 
 // ==========================================
-// 7. VITRINE DE PRESENTES E MODAL PIX
+// 6. VITRINE DE PRESENTES E MODAL PIX
 // ==========================================
 function renderizarPresentes() {
   const container = document.getElementById("lista-presentes");
@@ -391,8 +385,13 @@ modal.addEventListener("click", e => {
 });
 
 document.getElementById("btn-copiar-pix").addEventListener("click", async () => {
-  const codigo = document.getElementById("modal-pix-codigo").value;
-  await navigator.clipboard.writeText(codigo);
+  const campo = document.getElementById("modal-pix-codigo");
+  try {
+    await navigator.clipboard.writeText(campo.value);
+  } catch {
+    campo.select();
+    document.execCommand("copy");
+  }
   document.getElementById("pix-copiado-msg").textContent =
     "Código Pix copiado! Agora cole no app do seu banco.";
 });
@@ -404,10 +403,10 @@ async function carregarStatusPlanilha() {
   }
 
   try {
-    const resposta = await fetch(CONFIG.appsScriptUrl);
+    const resposta = await fetch(`${CONFIG.appsScriptUrl}?acao=status`);
     const dados = await resposta.json();
-    if (Array.isArray(dados.escolhidos)) {
-      itensEscolhidos = new Set(dados.escolhidos);
+    if (dados.ok && Array.isArray(dados.presentesEscolhidos)) {
+      itensEscolhidos = new Set(dados.presentesEscolhidos);
     }
   } catch (erro) {
     console.warn("Não foi possível consultar a planilha agora:", erro);
@@ -418,35 +417,48 @@ async function carregarStatusPlanilha() {
 document.getElementById("btn-reservar-item").addEventListener("click", async () => {
   const nome = document.getElementById("input-nome-presenteador").value.trim();
   const feedback = document.getElementById("reserva-feedback");
+  const botao = document.getElementById("btn-reservar-item");
 
   if (!nome) {
     feedback.textContent = "Digite seu nome para registrar o presente.";
     return;
   }
 
+  botao.disabled = true;
   feedback.textContent = "Registrando...";
 
-  if (CONFIG.appsScriptUrl) {
-    try {
-      await fetch(CONFIG.appsScriptUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          tipo: "presente",
-          idItem: itemSelecionado.id,
-          nomeItem: itemSelecionado.titulo,
-          convidado: nome
-        })
-      });
-    } catch (erro) {
-      feedback.textContent = "Erro ao conectar com a planilha. Tente novamente.";
+  try {
+    const resposta = await fetch(CONFIG.appsScriptUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        acao: "reservar_presente",
+        idPresente: itemSelecionado.id,
+        titulo: itemSelecionado.titulo,
+        convidado: nome
+      })
+    });
+
+    const dados = await resposta.json();
+
+    if (!dados.ok) {
+      if (dados.motivo === "ja_escolhido") {
+        itensEscolhidos.add(itemSelecionado.id);
+        renderizarPresentes();
+      }
+      feedback.textContent = dados.erro || "Não foi possível reservar este presente.";
       return;
     }
-  }
 
-  itensEscolhidos.add(itemSelecionado.id);
-  renderizarPresentes();
-  feedback.textContent = "Presente reservado com sucesso! Muito obrigado!";
+    itensEscolhidos.add(itemSelecionado.id);
+    renderizarPresentes();
+    feedback.textContent = "Presente reservado com sucesso! Muito obrigado!";
+  } catch (erro) {
+    console.error("Erro ao reservar presente:", erro);
+    feedback.textContent = "Erro ao conectar com a planilha. Tente novamente.";
+  } finally {
+    botao.disabled = false;
+  }
 });
 
 carregarStatusPlanilha();
