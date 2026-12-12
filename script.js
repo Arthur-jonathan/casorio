@@ -4,7 +4,7 @@
 const CONFIG = {
   dataCasamento: "2027-05-29T11:11:00",
   whatsappNoivos: "5511993821178",
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwo2ilHfM2F2_uHadt9EpRWop_5hjLgN55QydrQNlCCQbQQa3exQ_gJ8zcFULmDV5AzxA/exec"
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbyLcD-rhwPsv7InIqx2s0BU5QtYUlIv0E2_-k8jGT09xJsTmGRMduIaM4eIIT2Y_TyNxw/exec"
 };
 
 // ==========================================
