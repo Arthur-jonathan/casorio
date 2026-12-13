@@ -43,6 +43,17 @@ const presentes = [
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406240.005802BR5924Arthur",
     linkLoja: "https://www.magazineluiza.com.br/conjunto-de-panelas-10-pecas-aluminio-antiaderente-cappucciono-com-utensilios-e-tampa-firenze/p/ge8g16cfg4/ud/cjpn/?&utm_source=google&utm_medium=cpc&utm_campaign=google_eco_apl_pro_app_none_none_none_none-geral-catalogoapp&utm_term=76792&utm_content=catalogoapp_con_amp_catalogogoogle_cat_tod_none&partner_id=76792&seller_id=essenzadichef&utm_source=google&utm_medium=cpc&utm_term=84441&utm_campaign=google_eco_per_ven_pla_uti_apo_3p_cm-dec-ud-0326&utm_content=&partner_id=84441&gclsrc=aw.ds&gad_source=1&gad_campaignid=23604898930&gbraid=0AAAAAD4zZmTb9gCMTVMxOOOi3-T7opMim&gclid=CjwKCAiA_vPYBhA4EiwAiexW8sJvk39g-lAtoCpk5pw0_7RUKQCG6QvmSLViKDqwNzpkyRVxSHvc5hoClIwQAvD_BwE"
   },
+{
+    id: "casa-4",
+    categoria: "casa",
+    unico: true,
+    titulo: "Jogo de Panelas Antiaderente",
+    descricao: "Para estrearmos nossa cozinha preparando as primeiras receitas juntos.",
+    valor: "R$ 240,00",
+    imagem: "img/presentes/panelas.jpg",
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406240.005802BR5924Arthur",
+    linkLoja: "https://www.magazineluiza.com.br/conjunto-de-panelas-10-pecas-aluminio-antiaderente-cappucciono-com-utensilios-e-tampa-firenze/p/ge8g16cfg4/ud/cjpn/?&utm_source=google&utm_medium=cpc&utm_campaign=google_eco_apl_pro_app_none_none_none_none-geral-catalogoapp&utm_term=76792&utm_content=catalogoapp_con_amp_catalogogoogle_cat_tod_none&partner_id=76792&seller_id=essenzadichef&utm_source=google&utm_medium=cpc&utm_term=84441&utm_campaign=google_eco_per_ven_pla_uti_apo_3p_cm-dec-ud-0326&utm_content=&partner_id=84441&gclsrc=aw.ds&gad_source=1&gad_campaignid=23604898930&gbraid=0AAAAAD4zZmTb9gCMTVMxOOOi3-T7opMim&gclid=CjwKCAiA_vPYBhA4EiwAiexW8sJvk39g-lAtoCpk5pw0_7RUKQCG6QvmSLViKDqwNzpkyRVxSHvc5hoClIwQAvD_BwE"
+  },
   {
     id: "casa-2",
     categoria: "casa",
