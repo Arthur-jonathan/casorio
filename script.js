@@ -40,7 +40,7 @@ const presentes = [
     descricao: "Para estrearmos nossa cozinha preparando as primeiras receitas juntos.",
     valor: "R$ 240,00",
     imagem: "img/presentes/panelas.jpg",
-    pix: "arthur.lima.270887",
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406240.005802BR5924Arthur",
     linkLoja: "https://www.magazineluiza.com.br/conjunto-de-panelas-10-pecas-aluminio-antiaderente-cappucciono-com-utensilios-e-tampa-firenze/p/ge8g16cfg4/ud/cjpn/?&utm_source=google&utm_medium=cpc&utm_campaign=google_eco_apl_pro_app_none_none_none_none-geral-catalogoapp&utm_term=76792&utm_content=catalogoapp_con_amp_catalogogoogle_cat_tod_none&partner_id=76792&seller_id=essenzadichef&utm_source=google&utm_medium=cpc&utm_term=84441&utm_campaign=google_eco_per_ven_pla_uti_apo_3p_cm-dec-ud-0326&utm_content=&partner_id=84441&gclsrc=aw.ds&gad_source=1&gad_campaignid=23604898930&gbraid=0AAAAAD4zZmTb9gCMTVMxOOOi3-T7opMim&gclid=CjwKCAiA_vPYBhA4EiwAiexW8sJvk39g-lAtoCpk5pw0_7RUKQCG6QvmSLViKDqwNzpkyRVxSHvc5hoClIwQAvD_BwE"
   },
   {
@@ -51,7 +51,7 @@ const presentes = [
     descricao: "O salvador oficial dos dias corridos de trabalho e faculdade.",
     valor: "R$ 480,00",
     imagem: "img/presentes/poteshermeticos.jpg",
-    pix: "arthur.lima.270887",
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406480.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823628469163045005",
     linkLoja: "https://www.magazineluiza.com.br/jogo-de-potes-de-plastico-hermeticos-electrolux-com-tampa-a23122901-12-pecas/p/234782800/ud/poud/?&seller_id=magazineluiza&utm_source=google&utm_medium=cpc&utm_term=87597&utm_campaign=google_eco_per_ven_pla_curva_a_apo_1p_ud_pva&utm_content=&partner_id=87597&gclsrc=aw.ds&gad_source=1&gad_campaignid=24298023506&gbraid=0AAAAAD4zZmTN6GjehBTJA3mG4j4FtfeIN&gclid=CjwKCAiA_vPYBhA4EiwAiexW8oTyFjjzRIABWXUeEY5Q8d5ge_Ynr7zoq7lHKvjy4_wLUD38OMeTzBoCoEoQAvD_BwE"
   },
   {
@@ -62,7 +62,7 @@ const presentes = [
     descricao: "Conforto garantido para nossa casa nova.",
     valor: "R$ 160,00",
     imagem: "img/presentes/jogo-cama.jpg",
-    pix: "arthur.lima.270887",
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406160.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr19322782362606806304E138",
     linkLoja: "https://produto.mercadolivre.com.br/MLB-5649406752-jogo-de-cama-casal-04-pecas-400-fios-com-elastico-aveludado-_JM?matt_tool=40566012&matt_word=&matt_source=google&matt_campaign_id=23440873650&matt_ad_group_id=197094179491&matt_match_type=&matt_network=g&matt_device=c&matt_creative=792396422578&matt_keyword=&matt_ad_position=&matt_ad_type=pla&matt_merchant_id=5655047097&matt_product_id=MLB5649406752&matt_product_partition_id=2496198568048&matt_target_id=pla-2496198568048&cq_src=google_ads&cq_cmp=23440873650&cq_net=g&cq_plt=gp&cq_med=pla&gad_source=1&gad_campaignid=23440873650&gbraid=0AAAAAD93qcByWFNuPA6_cEglvAw4kKVf4&gclid=CjwKCAiA_vPYBhA4EiwAiexW8ifTE0U5QS3TZqcRiITA605TR4JwANWuFP5fG8gQ0L6OJyfQfLJnXxoCdpEQAvD_BwE"
   },
   {
@@ -73,7 +73,7 @@ const presentes = [
     descricao: "Pão de queijo, café quentinho e vista para as montanhas.",
     valor: "R$ 50,00",
     imagem: "img/presentes/cafe-manha.jpg",
-    pix: "arthur.lima.270887"
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com520400005303986540550.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823623296663041052"
   },
   {
     id: "viagem-2",
@@ -83,7 +83,7 @@ const presentes = [
     descricao: "Ajude os noivos a pegarem a estrada sem olhar o ponteiro.",
     valor: "R$ 100,00",
     imagem: "img/presentes/tanque-cheio.jpg",
-    pix: "arthur.lima.270887"
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406100.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823620255363042807"
   },
   {
     id: "viagem-3",
@@ -93,7 +93,7 @@ const presentes = [
     descricao: "Uma noite especial para comemorar o primeiro dia de casados.",
     valor: "R$ 150,00",
     imagem: "img/presentes/jantar.jpg",
-    pix: "COLE_AQUI_SEU_PIX_COPIA_E_COLA_150"
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406150.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823614398963044E71"
   },
   {
     id: "viagem-4",
@@ -103,7 +103,7 @@ const presentes = [
     descricao: "Descanso merecido depois de toda a correria dos preparativos.",
     valor: "R$ 300,00",
     imagem: "img/presentes/diaria-chale.jpg",
-    pix: "arthur.lima.270887"
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406300.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr19322782361749196304A0D2"
   }
 ];
 
