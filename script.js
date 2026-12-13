@@ -4,7 +4,7 @@
 const CONFIG = {
   dataCasamento: "2027-05-29T11:11:00",
   whatsappNoivos: "5511993821178",
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbyLcD-rhwPsv7InIqx2s0BU5QtYUlIv0E2_-k8jGT09xJsTmGRMduIaM4eIIT2Y_TyNxw/exec"
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbz40TiVzsPuh9MdRSsdm8Lpo5PH0E7bU9eGmqw357U05e41oEMh4idwa9QE5QhV5BFhIg/exec"
 };
 
 // ==========================================
@@ -39,6 +39,7 @@ const presentes = [
     titulo: "Jogo de Panelas Antiaderente",
     descricao: "Para estrearmos nossa cozinha preparando as primeiras receitas juntos.",
     valor: "R$ 240,00",
+    imagem: "img/presentes/panelas.jpg",
     pix: "COLE_AQUI_SEU_PIX_COPIA_E_COLA_240",
     linkLoja: "https://www.amazon.com.br/"
   },
@@ -49,6 +50,7 @@ const presentes = [
     titulo: "Micro-ondas 20L (110V)",
     descricao: "O salvador oficial dos dias corridos de trabalho e faculdade.",
     valor: "R$ 480,00",
+    imagem: "img/presentes/microondas.jpg",
     pix: "COLE_AQUI_SEU_PIX_COPIA_E_COLA_480",
     linkLoja: "https://www.amazon.com.br/"
   },
@@ -59,6 +61,7 @@ const presentes = [
     titulo: "Jogo de Cama Casal Algodão",
     descricao: "Conforto garantido para nossa casa nova.",
     valor: "R$ 160,00",
+    imagem: "img/presentes/jogo-cama.jpg",
     pix: "COLE_AQUI_SEU_PIX_COPIA_E_COLA_160",
     linkLoja: "https://www.mercadolivre.com.br/"
   },
@@ -69,6 +72,7 @@ const presentes = [
     titulo: "Café da Manhã Reforçado",
     descricao: "Pão de queijo, café quentinho e vista para as montanhas.",
     valor: "R$ 50,00",
+    imagem: "img/presentes/cafe-manha.jpg",
     pix: "COLE_AQUI_SEU_PIX_COPIA_E_COLA_50"
   },
   {
@@ -78,6 +82,7 @@ const presentes = [
     titulo: "Tanque Cheio para a Estrada",
     descricao: "Ajude os noivos a pegarem a estrada sem olhar o ponteiro.",
     valor: "R$ 100,00",
+    imagem: "img/presentes/tanque-cheio.jpg",
     pix: "COLE_AQUI_SEU_PIX_COPIA_E_COLA_100"
   },
   {
@@ -87,6 +92,7 @@ const presentes = [
     titulo: "Jantar Romântico a Dois",
     descricao: "Uma noite especial para comemorar o primeiro dia de casados.",
     valor: "R$ 150,00",
+    imagem: "img/presentes/jantar.jpg",
     pix: "COLE_AQUI_SEU_PIX_COPIA_E_COLA_150"
   },
   {
@@ -96,6 +102,7 @@ const presentes = [
     titulo: "Uma Diária no Chalé",
     descricao: "Descanso merecido depois de toda a correria dos preparativos.",
     valor: "R$ 300,00",
+    imagem: "img/presentes/diaria-chale.jpg",
     pix: "COLE_AQUI_SEU_PIX_COPIA_E_COLA_300"
   }
 ];
@@ -243,7 +250,9 @@ async function buscarFamilia() {
     const encontradas = dados.familias || [];
 
     if (encontradas.length === 0) {
-      feedback.textContent = "Nome não localizado na lista. Verifique a grafia ou fale com os noivos.";
+      feedback.textContent = dados.jaConfirmada
+        ? "A resposta desta família já foi registrada! Caso precise alterar algo, fale com os noivos."
+        : "Nome não localizado na lista. Verifique a grafia ou fale com os noivos.";
       return;
     }
 
@@ -309,6 +318,7 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
     return;
   }
 
+  const nomeFamiliaSalva = familiaAtual.nomeFamilia;
   botao.disabled = true;
   feedback.textContent = "Registrando confirmação...";
 
@@ -319,7 +329,7 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
       body: JSON.stringify({
         acao: "salvar_rsvp",
         idFamilia: familiaAtual.id,
-        nomeFamilia: familiaAtual.nomeFamilia,
+        nomeFamilia: nomeFamiliaSalva,
         confirmados,
         naoVao,
         recado,
@@ -333,9 +343,23 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
       return;
     }
 
-    feedback.textContent = sugestaoFaltante
-      ? `Confirmação e aviso de convidado faltante enviados! (${confirmados.length} confirmado(s) em ${familiaAtual.nomeFamilia}).`
-      : `Confirmação salva! (${confirmados.length} confirmado(s) em ${familiaAtual.nomeFamilia}).`;
+    // Oculta a família imediatamente e limpa os campos após salvar
+    document.getElementById("form-rsvp").style.display = "none";
+    document.getElementById("lista-membros-familia").innerHTML = "";
+    document.getElementById("sugestoes-familias").innerHTML = "";
+    document.getElementById("rsvp-mensagem").value = "";
+    document.getElementById("busca-convidado").value = "";
+    familiaAtual = null;
+
+    if (confirmados.length === 0) {
+      feedback.textContent = sugestaoFaltante
+        ? `Resposta e aviso de convidado faltante registrados para ${nomeFamiliaSalva}!`
+        : `Resposta registrada para ${nomeFamiliaSalva}! Sentiremos a falta de vocês.`;
+    } else {
+      feedback.textContent = sugestaoFaltante
+        ? `Confirmação e aviso de convidado faltante enviados! (${confirmados.length} confirmado(s) em ${nomeFamiliaSalva}).`
+        : `Confirmação salva! (${confirmados.length} confirmado(s) em ${nomeFamiliaSalva}).`;
+    }
   } catch (erro) {
     console.error("Erro ao salvar RSVP:", erro);
     feedback.textContent = "Não foi possível enviar agora. Tente novamente em instantes.";
@@ -365,6 +389,19 @@ function renderizarPresentes() {
 
     card.innerHTML = `
       <div>
+        ${
+          item.imagem
+            ? `<div class="presente-foto-wrap">
+                 <img
+                   src="${item.imagem}"
+                   alt="${item.titulo}"
+                   class="presente-foto"
+                   loading="lazy"
+                   onerror="this.parentElement.style.display='none'"
+                 />
+               </div>`
+            : ""
+        }
         <span class="badge-categoria">${rotuloCategoria}</span>
         <h3>${item.titulo}</h3>
         <p class="descricao">${item.descricao}</p>
