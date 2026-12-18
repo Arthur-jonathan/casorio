@@ -1,15 +1,15 @@
 :root {
-  --azul-marinho: #16263E;
-  --azul-marinho-escuro: #0E192B;
-  --azul-poeira: #5A768E;
-  --off-white: #F8F5EE;
-  --papel-envelope: #EFE9DC;
-  --branco: #FFFFFF;
-  --dourado: #BFA065;
-  --dourado-claro: #E6CE9C;
-  --dourado-escuro: #A38347;
-  --texto: #2E343B;
-  --suave: #5C6670;
+  --azul-marinho: #16263e;
+  --azul-marinho-escuro: #0e192b;
+  --azul-poeira: #5a768e;
+  --off-white: #f8f5ee;
+  --papel-envelope: #efe9dc;
+  --branco: #ffffff;
+  --dourado: #bfa065;
+  --dourado-claro: #e6ce9c;
+  --dourado-escuro: #a38347;
+  --texto: #2e343b;
+  --suave: #5c6670;
 }
 
 * {
@@ -24,7 +24,7 @@ html {
 }
 
 body {
-  font-family: 'Lato', sans-serif;
+  font-family: "Lato", sans-serif;
   color: var(--texto);
   background: transparent;
   line-height: 1.6;
@@ -74,7 +74,9 @@ body.bloqueado {
   justify-content: center;
   z-index: 2000;
   padding: 1rem;
-  transition: opacity 0.8s ease, visibility 0.8s ease;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
 }
 
 .tela-envelope.oculto {
@@ -107,9 +109,11 @@ body.bloqueado {
   height: 0;
   border-left: calc(min(340px, 88vw) / 2) solid transparent;
   border-right: calc(min(340px, 88vw) / 2) solid transparent;
-  border-top: 122px solid #E3DAC6;
+  border-top: 122px solid #e3dac6;
   transform-origin: top center;
-  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+  transition:
+    transform 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+    z-index 0.2s;
   z-index: 4;
 }
 
@@ -132,14 +136,14 @@ body.bloqueado {
 }
 
 .previa-texto {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-style: italic;
   color: var(--azul-poeira);
   font-size: 1rem;
 }
 
 .previa-nomes {
-  font-family: 'Pinyon Script', cursive;
+  font-family: "Pinyon Script", cursive;
   font-size: 2.3rem;
   color: var(--azul-marinho);
 }
@@ -159,8 +163,8 @@ body.bloqueado {
   left: 0;
   width: 0;
   height: 0;
-  border-left: calc(min(340px, 88vw) / 2) solid #E8E0CE;
-  border-right: calc(min(340px, 88vw) / 2) solid #E8E0CE;
+  border-left: calc(min(340px, 88vw) / 2) solid #e8e0ce;
+  border-right: calc(min(340px, 88vw) / 2) solid #e8e0ce;
   border-top: 112px solid transparent;
   border-bottom: 108px solid var(--off-white);
 }
@@ -173,18 +177,27 @@ body.bloqueado {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #243D63, var(--azul-marinho) 70%, var(--azul-marinho-escuro));
+  background: radial-gradient(
+    circle at 30% 30%,
+    #243d63,
+    var(--azul-marinho) 70%,
+    var(--azul-marinho-escuro)
+  );
   border: 2px solid var(--dourado);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38), inset 0 0 8px rgba(191, 160, 101, 0.45);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.38),
+    inset 0 0 8px rgba(191, 160, 101, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 5;
-  transition: transform 0.45s ease, opacity 0.45s ease;
+  transition:
+    transform 0.45s ease,
+    opacity 0.45s ease;
 }
 
 .selo-cera span {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-weight: 600;
   font-size: 1.25rem;
   letter-spacing: 0.05em;
@@ -199,15 +212,20 @@ body.bloqueado {
 .aviso-toque {
   margin-top: 1.4rem;
   color: var(--off-white);
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 1.2rem;
   letter-spacing: 0.05em;
   animation: pulsar 1.8s infinite ease-in-out;
 }
 
 @keyframes pulsar {
-  0%, 100% { opacity: 0.65; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .envelope-wrapper.aberto .selo-cera {
@@ -250,7 +268,7 @@ body.bloqueado {
 }
 
 .frase-topo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-style: italic;
   font-size: 1.3rem;
   color: var(--dourado-claro);
@@ -260,7 +278,7 @@ body.bloqueado {
 }
 
 .nomes-casal {
-  font-family: 'Pinyon Script', cursive;
+  font-family: "Pinyon Script", cursive;
   font-size: clamp(3.2rem, 8vw, 4.8rem);
   font-weight: 400;
   color: var(--branco);
@@ -276,7 +294,7 @@ body.bloqueado {
 }
 
 .data-destaque {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 1.35rem;
   font-weight: 600;
   color: var(--off-white);
@@ -304,7 +322,7 @@ body.bloqueado {
 
 .contador span {
   display: block;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 1.85rem;
   font-weight: 600;
   color: var(--branco);
@@ -340,7 +358,10 @@ body.bloqueado {
   letter-spacing: 0.03em;
   cursor: pointer;
   border: none;
-  transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+  transition:
+    opacity 0.2s,
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .btn-primario {
@@ -369,7 +390,7 @@ body.bloqueado {
 }
 
 .btn-whatsapp {
-  background-color: #25D366;
+  background-color: #25d366;
   color: var(--branco);
   text-align: center;
   margin-top: 0.8rem;
@@ -390,7 +411,7 @@ body.bloqueado {
 }
 
 .titulo-secao {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 2.4rem;
   color: var(--branco);
   margin-bottom: 0.6rem;
@@ -442,7 +463,7 @@ body.bloqueado {
 }
 
 .card-info h3 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 1.6rem;
   color: var(--azul-marinho);
   margin-bottom: 0.4rem;
@@ -534,7 +555,7 @@ body.bloqueado {
 }
 
 .card-presente h3 {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 1.35rem;
   color: var(--azul-marinho);
   margin-bottom: 0.35rem;
@@ -592,7 +613,7 @@ body.bloqueado {
 .formulario input[type="text"],
 .formulario textarea {
   padding: 0.7rem;
-  border: 1px solid #CFD6DC;
+  border: 1px solid #cfd6dc;
   border-radius: 4px;
   font-family: inherit;
   font-size: 0.95rem;
@@ -623,11 +644,11 @@ body.bloqueado {
 }
 
 .btn-sugestao-familia:hover {
-  background: #ECE5D5;
+  background: #ece5d5;
 }
 
 .titulo-familia {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: "Cormorant Garamond", serif;
   font-size: 1.55rem;
   color: var(--azul-marinho);
   margin-bottom: 0.2rem;
@@ -709,7 +730,7 @@ body.bloqueado {
 }
 
 .feedback-sucesso {
-  color: #1E7E34;
+  color: #1e7e34;
   font-size: 0.85rem;
   margin-top: 0.4rem;
   min-height: 1.2rem;
@@ -766,7 +787,7 @@ body.bloqueado {
   width: 100%;
   font-size: 0.78rem;
   padding: 0.6rem;
-  border: 1px solid #CFD6DC;
+  border: 1px solid #cfd6dc;
   border-radius: 4px;
   margin: 0.5rem 0 0.7rem;
   resize: none;
@@ -775,7 +796,7 @@ body.bloqueado {
 
 .linha-suave {
   border: none;
-  border-top: 1px solid #E5E8EC;
+  border-top: 1px solid #e5e8ec;
   margin: 1rem 0;
 }
 
@@ -801,7 +822,7 @@ body.bloqueado {
 .reserva-linha input {
   flex: 1;
   padding: 0.6rem;
-  border: 1px solid #CFD6DC;
+  border: 1px solid #cfd6dc;
   border-radius: 4px;
 }
 
