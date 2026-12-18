@@ -68,7 +68,7 @@ body.bloqueado {
   inset: 0;
   background:
     linear-gradient(rgba(14, 25, 43, 0.72), rgba(14, 25, 43, 0.84)),
-    url("img/fundo-casal.jpeg") center 32% / cover no-repeat;
+    url("img/fundo.jpeg") center 32% / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
