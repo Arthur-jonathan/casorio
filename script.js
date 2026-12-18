@@ -4,7 +4,8 @@
 const CONFIG = {
   dataCasamento: "2027-05-29T11:11:00",
   whatsappNoivos: "5511993821178",
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbz40TiVzsPuh9MdRSsdm8Lpo5PH0E7bU9eGmqw357U05e41oEMh4idwa9QE5QhV5BFhIg/exec"
+  appsScriptUrl:
+    "https://script.google.com/macros/s/AKfycbwSwFoIDdvbf5QEEgIpvPWMC8W6g29dQyEkNQV0gNRjioLoo_blBxazIhe_uKI85CiAaA/exec",
 };
 
 // ==========================================
@@ -24,7 +25,7 @@ function abrirConvite() {
 }
 
 envelopeWrapper.addEventListener("click", abrirConvite);
-envelopeWrapper.addEventListener("keydown", e => {
+envelopeWrapper.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") abrirConvite();
 });
 
@@ -37,22 +38,14 @@ const presentes = [
     categoria: "casa",
     unico: true,
     titulo: "Jogo de Panelas Antiaderente",
-    descricao: "Para estrearmos nossa cozinha preparando as primeiras receitas juntos.",
+    descricao:
+      "Para estrearmos nossa cozinha preparando as primeiras receitas juntos.",
     valor: "R$ 240,00",
     imagem: "img/presentes/panelas.jpg",
+    // ATENÇÃO: cole abaixo o código Pix Copia e Cola INTEIRO de R$ 240,00 (este estava cortado)
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406240.005802BR5924Arthur",
-    linkLoja: "https://www.magazineluiza.com.br/conjunto-de-panelas-10-pecas-aluminio-antiaderente-cappucciono-com-utensilios-e-tampa-firenze/p/ge8g16cfg4/ud/cjpn/?&utm_source=google&utm_medium=cpc&utm_campaign=google_eco_apl_pro_app_none_none_none_none-geral-catalogoapp&utm_term=76792&utm_content=catalogoapp_con_amp_catalogogoogle_cat_tod_none&partner_id=76792&seller_id=essenzadichef&utm_source=google&utm_medium=cpc&utm_term=84441&utm_campaign=google_eco_per_ven_pla_uti_apo_3p_cm-dec-ud-0326&utm_content=&partner_id=84441&gclsrc=aw.ds&gad_source=1&gad_campaignid=23604898930&gbraid=0AAAAAD4zZmTb9gCMTVMxOOOi3-T7opMim&gclid=CjwKCAiA_vPYBhA4EiwAiexW8sJvk39g-lAtoCpk5pw0_7RUKQCG6QvmSLViKDqwNzpkyRVxSHvc5hoClIwQAvD_BwE"
-  },
-{
-    id: "casa-4",
-    categoria: "casa",
-    unico: true,
-    titulo: "Jogo de Panelas Antiaderente",
-    descricao: "Para estrearmos nossa cozinha preparando as primeiras receitas juntos.",
-    valor: "R$ 240,00",
-    imagem: "img/presentes/panelas.jpg",
-    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406240.005802BR5924Arthur",
-    linkLoja: "https://www.magazineluiza.com.br/conjunto-de-panelas-10-pecas-aluminio-antiaderente-cappucciono-com-utensilios-e-tampa-firenze/p/ge8g16cfg4/ud/cjpn/?&utm_source=google&utm_medium=cpc&utm_campaign=google_eco_apl_pro_app_none_none_none_none-geral-catalogoapp&utm_term=76792&utm_content=catalogoapp_con_amp_catalogogoogle_cat_tod_none&partner_id=76792&seller_id=essenzadichef&utm_source=google&utm_medium=cpc&utm_term=84441&utm_campaign=google_eco_per_ven_pla_uti_apo_3p_cm-dec-ud-0326&utm_content=&partner_id=84441&gclsrc=aw.ds&gad_source=1&gad_campaignid=23604898930&gbraid=0AAAAAD4zZmTb9gCMTVMxOOOi3-T7opMim&gclid=CjwKCAiA_vPYBhA4EiwAiexW8sJvk39g-lAtoCpk5pw0_7RUKQCG6QvmSLViKDqwNzpkyRVxSHvc5hoClIwQAvD_BwE"
+    linkLoja:
+      "https://www.magazineluiza.com.br/conjunto-de-panelas-10-pecas-aluminio-antiaderente-cappucciono-com-utensilios-e-tampa-firenze/p/ge8g16cfg4/ud/cjpn/",
   },
   {
     id: "casa-2",
@@ -63,7 +56,8 @@ const presentes = [
     valor: "R$ 480,00",
     imagem: "img/presentes/poteshermeticos.jpg",
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406480.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823628469163045005",
-    linkLoja: "https://www.magazineluiza.com.br/jogo-de-potes-de-plastico-hermeticos-electrolux-com-tampa-a23122901-12-pecas/p/234782800/ud/poud/?&seller_id=magazineluiza&utm_source=google&utm_medium=cpc&utm_term=87597&utm_campaign=google_eco_per_ven_pla_curva_a_apo_1p_ud_pva&utm_content=&partner_id=87597&gclsrc=aw.ds&gad_source=1&gad_campaignid=24298023506&gbraid=0AAAAAD4zZmTN6GjehBTJA3mG4j4FtfeIN&gclid=CjwKCAiA_vPYBhA4EiwAiexW8oTyFjjzRIABWXUeEY5Q8d5ge_Ynr7zoq7lHKvjy4_wLUD38OMeTzBoCoEoQAvD_BwE"
+    linkLoja:
+      "https://www.magazineluiza.com.br/jogo-de-potes-de-plastico-hermeticos-electrolux-com-tampa-a23122901-12-pecas/p/234782800/ud/poud/",
   },
   {
     id: "casa-3",
@@ -74,7 +68,8 @@ const presentes = [
     valor: "R$ 160,00",
     imagem: "img/presentes/jogo-cama.jpg",
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406160.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr19322782362606806304E138",
-    linkLoja: "https://produto.mercadolivre.com.br/MLB-5649406752-jogo-de-cama-casal-04-pecas-400-fios-com-elastico-aveludado-_JM?matt_tool=40566012&matt_word=&matt_source=google&matt_campaign_id=23440873650&matt_ad_group_id=197094179491&matt_match_type=&matt_network=g&matt_device=c&matt_creative=792396422578&matt_keyword=&matt_ad_position=&matt_ad_type=pla&matt_merchant_id=5655047097&matt_product_id=MLB5649406752&matt_product_partition_id=2496198568048&matt_target_id=pla-2496198568048&cq_src=google_ads&cq_cmp=23440873650&cq_net=g&cq_plt=gp&cq_med=pla&gad_source=1&gad_campaignid=23440873650&gbraid=0AAAAAD93qcByWFNuPA6_cEglvAw4kKVf4&gclid=CjwKCAiA_vPYBhA4EiwAiexW8ifTE0U5QS3TZqcRiITA605TR4JwANWuFP5fG8gQ0L6OJyfQfLJnXxoCdpEQAvD_BwE"
+    linkLoja:
+      "https://produto.mercadolivre.com.br/MLB-5649406752-jogo-de-cama-casal-04-pecas-400-fios-com-elastico-aveludado-_JM",
   },
   {
     id: "viagem-1",
@@ -84,7 +79,7 @@ const presentes = [
     descricao: "Pão de queijo, café quentinho e vista para as montanhas.",
     valor: "R$ 50,00",
     imagem: "img/presentes/cafe-manha.jpg",
-    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com520400005303986540550.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823623296663041052"
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com520400005303986540550.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823623296663041052",
   },
   {
     id: "viagem-2",
@@ -94,7 +89,7 @@ const presentes = [
     descricao: "Ajude os noivos a pegarem a estrada sem olhar o ponteiro.",
     valor: "R$ 100,00",
     imagem: "img/presentes/tanque-cheio.jpg",
-    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406100.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823620255363042807"
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406100.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823620255363042807",
   },
   {
     id: "viagem-3",
@@ -104,7 +99,7 @@ const presentes = [
     descricao: "Uma noite especial para comemorar o primeiro dia de casados.",
     valor: "R$ 150,00",
     imagem: "img/presentes/jantar.jpg",
-    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406150.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823614398963044E71"
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406150.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823614398963044E71",
   },
   {
     id: "viagem-4",
@@ -114,8 +109,8 @@ const presentes = [
     descricao: "Descanso merecido depois de toda a correria dos preparativos.",
     valor: "R$ 300,00",
     imagem: "img/presentes/diaria-chale.jpg",
-    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406300.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr19322782361749196304A0D2"
-  }
+    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406300.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr19322782361749196304A0D2",
+  },
 ];
 
 let itensEscolhidos = new Set();
@@ -140,8 +135,14 @@ function atualizarContador() {
 
   document.getElementById("dias").textContent = String(dias).padStart(2, "0");
   document.getElementById("horas").textContent = String(horas).padStart(2, "0");
-  document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
-  document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
+  document.getElementById("minutos").textContent = String(minutos).padStart(
+    2,
+    "0",
+  );
+  document.getElementById("segundos").textContent = String(segundos).padStart(
+    2,
+    "0",
+  );
 }
 setInterval(atualizarContador, 1000);
 atualizarContador();
@@ -249,7 +250,7 @@ async function buscarFamilia() {
 
   try {
     const resposta = await fetch(
-      `${CONFIG.appsScriptUrl}?acao=buscar_familia&termo=${encodeURIComponent(termo)}`
+      `${CONFIG.appsScriptUrl}?acao=buscar_familia&termo=${encodeURIComponent(termo)}`,
     );
     const dados = await resposta.json();
 
@@ -274,7 +275,7 @@ async function buscarFamilia() {
       return;
     }
 
-    encontradas.forEach(fam => {
+    encontradas.forEach((fam) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn-sugestao-familia";
@@ -284,21 +285,24 @@ async function buscarFamilia() {
     });
   } catch (erro) {
     console.error("Erro ao buscar família:", erro);
-    feedback.textContent = "Não foi possível consultar a lista agora. Tente novamente em instantes.";
+    feedback.textContent =
+      "Não foi possível consultar a lista agora. Tente novamente em instantes.";
   } finally {
     btnBuscar.disabled = false;
   }
 }
 
-document.getElementById("btn-buscar-familia").addEventListener("click", buscarFamilia);
-document.getElementById("busca-convidado").addEventListener("keydown", e => {
+document
+  .getElementById("btn-buscar-familia")
+  .addEventListener("click", buscarFamilia);
+document.getElementById("busca-convidado").addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
     buscarFamilia();
   }
 });
 
-document.getElementById("form-rsvp").addEventListener("submit", async e => {
+document.getElementById("form-rsvp").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!familiaAtual) return;
 
@@ -306,7 +310,7 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
   const confirmados = [];
   const naoVao = [];
 
-  checkboxes.forEach(cb => {
+  checkboxes.forEach((cb) => {
     if (cb.checked) {
       confirmados.push(cb.value);
     } else {
@@ -321,10 +325,12 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
   const checkFalta = document.getElementById("check-falta-alguem");
   const inputSugestao = document.getElementById("input-sugestao-faltante");
   const faltaAlguem = checkFalta ? checkFalta.checked : false;
-  const sugestaoFaltante = (faltaAlguem && inputSugestao) ? inputSugestao.value.trim() : "";
+  const sugestaoFaltante =
+    faltaAlguem && inputSugestao ? inputSugestao.value.trim() : "";
 
   if (faltaAlguem && !sugestaoFaltante) {
-    feedback.textContent = "Informe quem está faltando no campo acima antes de salvar.";
+    feedback.textContent =
+      "Informe quem está faltando no campo acima antes de salvar.";
     inputSugestao.focus();
     return;
   }
@@ -344,8 +350,8 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
         confirmados,
         naoVao,
         recado,
-        sugestaoFaltante
-      })
+        sugestaoFaltante,
+      }),
     });
 
     const dados = await resposta.json();
@@ -373,30 +379,59 @@ document.getElementById("form-rsvp").addEventListener("submit", async e => {
     }
   } catch (erro) {
     console.error("Erro ao salvar RSVP:", erro);
-    feedback.textContent = "Não foi possível enviar agora. Tente novamente em instantes.";
+    feedback.textContent =
+      "Não foi possível enviar agora. Tente novamente em instantes.";
   } finally {
     botao.disabled = false;
   }
 });
 
 // ==========================================
-// 6. VITRINE DE PRESENTES E MODAL PIX
+// 6. VITRINE DE PRESENTES, AVISOS E MODAL PIX
 // ==========================================
+function inserirAvisoPresentes() {
+  if (document.getElementById("aviso-geral-presentes")) return;
+
+  const alvo =
+    document.querySelector(".filtros") ||
+    document.getElementById("lista-presentes");
+  if (!alvo || !alvo.parentElement) return;
+
+  const aviso = document.createElement("div");
+  aviso.id = "aviso-geral-presentes";
+  aviso.className = "aviso-presentes";
+  aviso.innerHTML = `
+    <p class="aviso-presentes-titulo">Como funciona nossa lista de presentes</p>
+    <p>
+      Nós escolhemos cada item abaixo com muito carinho! Você pode nos presentear
+      <strong>enviando o valor diretamente para nós via Pix</strong> (QR Code ou Copia e Cola) ou,
+      se preferir, <strong>comprando o produto diretamente no site da loja</strong> pelo link de cada item.
+    </p>
+    <p>
+      <strong>Atenção:</strong> caso compre o presente diretamente no site da loja (ou faça o Pix de um item da casa),
+      abra o item aqui e <strong>confirme a compra com seu nome</strong> para que ele se atualize automaticamente na nossa lista.
+    </p>
+  `;
+
+  alvo.parentElement.insertBefore(aviso, alvo);
+}
+
 function renderizarPresentes() {
   const container = document.getElementById("lista-presentes");
   container.innerHTML = "";
 
-  const filtrados = presentes.filter(item =>
-    filtroAtual === "todos" ? true : item.categoria === filtroAtual
+  const filtrados = presentes.filter((item) =>
+    filtroAtual === "todos" ? true : item.categoria === filtroAtual,
   );
 
-  filtrados.forEach(item => {
+  filtrados.forEach((item) => {
     const jaEscolhido = item.unico && itensEscolhidos.has(item.id);
 
     const card = document.createElement("article");
     card.className = `card-presente ${jaEscolhido ? "indisponivel" : ""}`;
 
-    const rotuloCategoria = item.categoria === "casa" ? "Para Nossa Casa" : "Lua de Mel";
+    const rotuloCategoria =
+      item.categoria === "casa" ? "Para Nossa Casa" : "Lua de Mel";
 
     card.innerHTML = `
       <div>
@@ -436,9 +471,11 @@ function renderizarPresentes() {
   });
 }
 
-document.querySelectorAll(".filtro-btn").forEach(btn => {
+document.querySelectorAll(".filtro-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("ativo"));
+    document
+      .querySelectorAll(".filtro-btn")
+      .forEach((b) => b.classList.remove("ativo"));
     btn.classList.add("ativo");
     filtroAtual = btn.dataset.filtro;
     renderizarPresentes();
@@ -453,24 +490,82 @@ function abrirModal(item) {
   document.getElementById("modal-categoria").textContent =
     item.categoria === "casa" ? "Para Nossa Casa" : "Cota de Lua de Mel";
   document.getElementById("modal-titulo").textContent = item.titulo;
-  document.getElementById("modal-valor").textContent = item.valor;
-  document.getElementById("modal-pix-codigo").value = item.pix;
+
+  const modalValor = document.getElementById("modal-valor");
+  modalValor.textContent = item.valor;
+
+  // 1. Mensagem explicativa dentro da janela do presente
+  let avisoModal = document.getElementById("modal-aviso-pagamento");
+  if (!avisoModal && modalValor && modalValor.parentElement) {
+    avisoModal = document.createElement("div");
+    avisoModal.id = "modal-aviso-pagamento";
+    avisoModal.className = "aviso-modal-pagamento";
+    modalValor.insertAdjacentElement("afterend", avisoModal);
+  }
+
+  if (avisoModal) {
+    avisoModal.innerHTML = item.unico
+      ? `<p>Nós escolhemos este produto com carinho! Você pode <strong>pagar o valor diretamente para nós via Pix</strong> abaixo ou <strong>comprar direto no site da loja</strong>.</p>
+         <p><strong>Comprou no site (ou fez o Pix)?</strong> Coloque seu nome lá embaixo e confirme o presente para que nossa lista se atualize automaticamente e evite itens repetidos.</p>`
+      : `<p>Você pode enviar esta cota de Lua de Mel <strong>diretamente para nós via Pix</strong>, escaneando o QR Code ou usando o Copia e Cola abaixo.</p>`;
+  }
+
+  // 2. QR Code dinâmico + Pix Copia e Cola
+  const campoPix = document.getElementById("modal-pix-codigo");
+  campoPix.value = item.pix;
+
+  let containerQr = document.getElementById("modal-pix-qr-wrap");
+  if (!containerQr && campoPix && campoPix.parentElement) {
+    containerQr = document.createElement("div");
+    containerQr.id = "modal-pix-qr-wrap";
+    containerQr.className = "pix-qr-wrap";
+    containerQr.innerHTML = `
+      <img id="modal-pix-qr" class="pix-qr-img" alt="QR Code Pix" />
+      <small>Aponte a câmera do app do banco para o QR Code ou use o Pix Copia e Cola abaixo</small>
+    `;
+    campoPix.parentElement.insertBefore(containerQr, campoPix);
+  }
+
+  const imgQr = document.getElementById("modal-pix-qr");
+  if (imgQr && containerQr) {
+    if (item.pix && item.pix.startsWith("000201")) {
+      imgQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(item.pix)}`;
+      containerQr.style.display = "flex";
+    } else {
+      containerQr.style.display = "none";
+    }
+  }
+
   document.getElementById("pix-copiado-msg").textContent = "";
   document.getElementById("reserva-feedback").textContent = "";
-  document.getElementById("input-nome-presenteador").value = "";
 
+  const inputNome = document.getElementById("input-nome-presenteador");
+  inputNome.value = "";
+  inputNome.placeholder = "Seu nome para marcar como comprado";
+
+  // 3. Bloco de compra na loja + atualização automática da planilha
   const blocoReserva = document.getElementById("bloco-reserva-casa");
   const linkLoja = document.getElementById("modal-link-loja");
   if (item.unico) {
     blocoReserva.style.display = "block";
     linkLoja.style.display = item.linkLoja ? "inline-block" : "none";
     if (item.linkLoja) linkLoja.href = item.linkLoja;
+
+    const instrucao = blocoReserva.querySelector(".instrucao-reserva");
+    if (instrucao) {
+      instrucao.innerHTML =
+        "<strong>Comprou direto no site da loja (ou fez o Pix)?</strong> Coloque seu nome abaixo e confirme para atualizar nossa lista automaticamente:";
+    }
+    const btnReservar = document.getElementById("btn-reservar-item");
+    if (btnReservar) {
+      btnReservar.textContent = "Confirmar compra";
+    }
   } else {
     blocoReserva.style.display = "none";
   }
 
   const textoWpp = encodeURIComponent(
-    `Olá! Acabei de escolher o presente "${item.titulo}" (${item.valor}) no site do casamento de vocês!`
+    `Olá! Acabei de escolher o presente "${item.titulo}" (${item.valor}) no site do casamento de vocês!`,
   );
   document.getElementById("btn-whatsapp-aviso").href =
     `https://wa.me/${CONFIG.whatsappNoivos}?text=${textoWpp}`;
@@ -485,21 +580,23 @@ function fecharModal() {
 }
 
 document.getElementById("fechar-modal").addEventListener("click", fecharModal);
-modal.addEventListener("click", e => {
+modal.addEventListener("click", (e) => {
   if (e.target === modal) fecharModal();
 });
 
-document.getElementById("btn-copiar-pix").addEventListener("click", async () => {
-  const campo = document.getElementById("modal-pix-codigo");
-  try {
-    await navigator.clipboard.writeText(campo.value);
-  } catch {
-    campo.select();
-    document.execCommand("copy");
-  }
-  document.getElementById("pix-copiado-msg").textContent =
-    "Código Pix copiado! Agora cole no app do seu banco.";
-});
+document
+  .getElementById("btn-copiar-pix")
+  .addEventListener("click", async () => {
+    const campo = document.getElementById("modal-pix-codigo");
+    try {
+      await navigator.clipboard.writeText(campo.value);
+    } catch {
+      campo.select();
+      document.execCommand("copy");
+    }
+    document.getElementById("pix-copiado-msg").textContent =
+      "Código Pix copiado! Agora cole no app do seu banco.";
+  });
 
 async function carregarStatusPlanilha() {
   if (!CONFIG.appsScriptUrl) {
@@ -519,51 +616,59 @@ async function carregarStatusPlanilha() {
   renderizarPresentes();
 }
 
-document.getElementById("btn-reservar-item").addEventListener("click", async () => {
-  const nome = document.getElementById("input-nome-presenteador").value.trim();
-  const feedback = document.getElementById("reserva-feedback");
-  const botao = document.getElementById("btn-reservar-item");
+document
+  .getElementById("btn-reservar-item")
+  .addEventListener("click", async () => {
+    const nome = document
+      .getElementById("input-nome-presenteador")
+      .value.trim();
+    const feedback = document.getElementById("reserva-feedback");
+    const botao = document.getElementById("btn-reservar-item");
 
-  if (!nome) {
-    feedback.textContent = "Digite seu nome para registrar o presente.";
-    return;
-  }
-
-  botao.disabled = true;
-  feedback.textContent = "Registrando...";
-
-  try {
-    const resposta = await fetch(CONFIG.appsScriptUrl, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        acao: "reservar_presente",
-        idPresente: itemSelecionado.id,
-        titulo: itemSelecionado.titulo,
-        convidado: nome
-      })
-    });
-
-    const dados = await resposta.json();
-
-    if (!dados.ok) {
-      if (dados.motivo === "ja_escolhido") {
-        itensEscolhidos.add(itemSelecionado.id);
-        renderizarPresentes();
-      }
-      feedback.textContent = dados.erro || "Não foi possível reservar este presente.";
+    if (!nome) {
+      feedback.textContent = "Digite seu nome para registrar o presente.";
       return;
     }
 
-    itensEscolhidos.add(itemSelecionado.id);
-    renderizarPresentes();
-    feedback.textContent = "Presente reservado com sucesso! Muito obrigado!";
-  } catch (erro) {
-    console.error("Erro ao reservar presente:", erro);
-    feedback.textContent = "Erro ao conectar com a planilha. Tente novamente.";
-  } finally {
-    botao.disabled = false;
-  }
-});
+    botao.disabled = true;
+    feedback.textContent = "Registrando...";
 
+    try {
+      const resposta = await fetch(CONFIG.appsScriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          acao: "reservar_presente",
+          idPresente: itemSelecionado.id,
+          titulo: itemSelecionado.titulo,
+          convidado: nome,
+        }),
+      });
+
+      const dados = await resposta.json();
+
+      if (!dados.ok) {
+        if (dados.motivo === "ja_escolhido") {
+          itensEscolhidos.add(itemSelecionado.id);
+          renderizarPresentes();
+        }
+        feedback.textContent =
+          dados.erro || "Não foi possível reservar este presente.";
+        return;
+      }
+
+      itensEscolhidos.add(itemSelecionado.id);
+      renderizarPresentes();
+      feedback.textContent =
+        "Presente confirmado na nossa lista! Muito obrigado!";
+    } catch (erro) {
+      console.error("Erro ao reservar presente:", erro);
+      feedback.textContent =
+        "Erro ao conectar com a planilha. Tente novamente.";
+    } finally {
+      botao.disabled = false;
+    }
+  });
+
+inserirAvisoPresentes();
 carregarStatusPlanilha();
