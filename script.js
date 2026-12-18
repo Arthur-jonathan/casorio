@@ -43,7 +43,7 @@ const presentes = [
     valor: "R$ 240,00",
     imagem: "img/presentes/panelas.jpg",
     // ATENÇÃO: cole abaixo o código Pix Copia e Cola INTEIRO de R$ 240,00 (este estava cortado)
-    pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406240.005802BR5924Arthur",
+    pix: "https://mpago.la/2HdPejQ",
     linkLoja:
       "https://www.magazineluiza.com.br/conjunto-de-panelas-10-pecas-aluminio-antiaderente-cappucciono-com-utensilios-e-tampa-firenze/p/ge8g16cfg4/ud/cjpn/",
   },
