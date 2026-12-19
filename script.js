@@ -5,7 +5,7 @@ const CONFIG = {
   dataCasamento: "2027-05-29T11:11:00",
   whatsappNoivos: "5511993821178",
   appsScriptUrl:
-    "https://script.google.com/macros/s/AKfycbwSwFoIDdvbf5QEEgIpvPWMC8W6g29dQyEkNQV0gNRjioLoo_blBxazIhe_uKI85CiAaA/exec",
+    "https://script.google.com/macros/s/AKfycbyIZtCgibxrmqAapGgV9iJL3L3S7Xf-w2icPAGKqBk01kcKbJNQ52JROTHPI80gQmQAag/exec",
 };
 
 // ==========================================
@@ -42,8 +42,10 @@ const presentes = [
       "Para estrearmos nossa cozinha preparando as primeiras receitas juntos.",
     valor: "R$ 240,00",
     imagem: "img/presentes/panelas.jpg",
-    // ATENÇÃO: cole abaixo o código Pix Copia e Cola INTEIRO de R$ 240,00 (este estava cortado)
-    pix: "https://mpago.la/2HdPejQ",
+    linkPagamento: "https://mpago.la/2HdPejQ",
+    // Cole abaixo o Pix Copia e Cola INTEIRO de R$ 240,00 quando gerar no banco (opcional se usar só o link acima)
+    pix: "",
+    // Troque pelo link da Shopee quando quiser
     linkLoja:
       "https://www.magazineluiza.com.br/conjunto-de-panelas-10-pecas-aluminio-antiaderente-cappucciono-com-utensilios-e-tampa-firenze/p/ge8g16cfg4/ud/cjpn/",
   },
@@ -55,6 +57,7 @@ const presentes = [
     descricao: "O salvador oficial dos dias corridos de trabalho e faculdade.",
     valor: "R$ 480,00",
     imagem: "img/presentes/poteshermeticos.jpg",
+    linkPagamento: "",
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406480.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823628469163045005",
     linkLoja:
       "https://www.magazineluiza.com.br/jogo-de-potes-de-plastico-hermeticos-electrolux-com-tampa-a23122901-12-pecas/p/234782800/ud/poud/",
@@ -67,6 +70,7 @@ const presentes = [
     descricao: "Conforto garantido para nossa casa nova.",
     valor: "R$ 160,00",
     imagem: "img/presentes/jogo-cama.jpg",
+    linkPagamento: "",
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406160.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr19322782362606806304E138",
     linkLoja:
       "https://produto.mercadolivre.com.br/MLB-5649406752-jogo-de-cama-casal-04-pecas-400-fios-com-elastico-aveludado-_JM",
@@ -79,6 +83,7 @@ const presentes = [
     descricao: "Pão de queijo, café quentinho e vista para as montanhas.",
     valor: "R$ 50,00",
     imagem: "img/presentes/cafe-manha.jpg",
+    linkPagamento: "",
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com520400005303986540550.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823623296663041052",
   },
   {
@@ -89,6 +94,7 @@ const presentes = [
     descricao: "Ajude os noivos a pegarem a estrada sem olhar o ponteiro.",
     valor: "R$ 100,00",
     imagem: "img/presentes/tanque-cheio.jpg",
+    linkPagamento: "",
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406100.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823620255363042807",
   },
   {
@@ -99,6 +105,7 @@ const presentes = [
     descricao: "Uma noite especial para comemorar o primeiro dia de casados.",
     valor: "R$ 150,00",
     imagem: "img/presentes/jantar.jpg",
+    linkPagamento: "",
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406150.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr193227823614398963044E71",
   },
   {
@@ -109,6 +116,7 @@ const presentes = [
     descricao: "Descanso merecido depois de toda a correria dos preparativos.",
     valor: "R$ 300,00",
     imagem: "img/presentes/diaria-chale.jpg",
+    linkPagamento: "",
     pix: "00020126500014br.gov.bcb.pix0128arthur.lima.270887@gmail.com5204000053039865406300.005802BR5924Arthur Jonathan da Silva6009Sao Paulo62240520daqr19322782361749196304A0D2",
   },
 ];
@@ -117,6 +125,20 @@ let itensEscolhidos = new Set();
 let filtroAtual = "todos";
 let itemSelecionado = null;
 let familiaAtual = null;
+let ultimoEnderecoLiberado = "";
+
+async function copiarTexto(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch {
+    const temp = document.createElement("textarea");
+    temp.value = texto;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+  }
+}
 
 // ==========================================
 // 4. CONTAGEM REGRESSIVA (29 DE MAIO DE 2027)
@@ -163,7 +185,6 @@ function selecionarFamilia(familia) {
   titulo.textContent = familia.nomeFamilia;
   listaMembros.innerHTML = "";
 
-  // Checkboxes dos integrantes oficiais da família
   familia.membros.forEach((membro, index) => {
     const label = document.createElement("label");
     label.className = "item-membro";
@@ -183,7 +204,6 @@ function selecionarFamilia(familia) {
     listaMembros.appendChild(label);
   });
 
-  // Opção extra: avisar que está faltando alguém
   const labelFalta = document.createElement("label");
   labelFalta.className = "item-membro item-falta-alguem";
 
@@ -198,7 +218,6 @@ function selecionarFamilia(familia) {
   labelFalta.appendChild(spanFalta);
   listaMembros.appendChild(labelFalta);
 
-  // Campo que só aparece quando a checkbox acima é marcada
   const boxSugestao = document.createElement("div");
   boxSugestao.id = "box-sugestao-faltante";
   boxSugestao.className = "box-sugestao-faltante";
@@ -360,7 +379,6 @@ document.getElementById("form-rsvp").addEventListener("submit", async (e) => {
       return;
     }
 
-    // Oculta a família imediatamente e limpa os campos após salvar
     document.getElementById("form-rsvp").style.display = "none";
     document.getElementById("lista-membros-familia").innerHTML = "";
     document.getElementById("sugestoes-familias").innerHTML = "";
@@ -387,7 +405,7 @@ document.getElementById("form-rsvp").addEventListener("submit", async (e) => {
 });
 
 // ==========================================
-// 6. VITRINE DE PRESENTES, AVISOS E MODAL PIX
+// 6. VITRINE DE PRESENTES, QR CODE E ENDEREÇO
 // ==========================================
 function inserirAvisoPresentes() {
   if (document.getElementById("aviso-geral-presentes")) return;
@@ -403,13 +421,14 @@ function inserirAvisoPresentes() {
   aviso.innerHTML = `
     <p class="aviso-presentes-titulo">Como funciona nossa lista de presentes</p>
     <p>
-      Nós escolhemos cada item abaixo com muito carinho! Você pode nos presentear
-      <strong>enviando o valor diretamente para nós via Pix</strong> (QR Code ou Copia e Cola) ou,
-      se preferir, <strong>comprando o produto diretamente no site da loja</strong> pelo link de cada item.
+      Nós escolhemos cada item abaixo com muito carinho! Você pode nos abençoar em dinheiro
+      <strong>diretamente via Pix (QR Code ou Copia e Cola)</strong> ou, se preferir,
+      <strong>comprar o produto físico diretamente na loja</strong> pelo link de cada item.
     </p>
     <p>
-      <strong>Atenção:</strong> caso compre o presente diretamente no site da loja (ou faça o Pix de um item da casa),
-      abra o item aqui e <strong>confirme a compra com seu nome</strong> para que ele se atualize automaticamente na nossa lista.
+      <strong>Quer comprar na loja?</strong> Basta abrir o presente desejado e confirmar com seu nome:
+      nossa lista se atualiza automaticamente para evitar itens repetidos e o
+      <strong>endereço de entrega aparece na hora</strong> junto com o link da loja.
     </p>
   `;
 
@@ -484,8 +503,52 @@ document.querySelectorAll(".filtro-btn").forEach((btn) => {
 
 const modal = document.getElementById("modal-presente");
 
+function garantirBoxEndereco() {
+  let boxEndereco = document.getElementById("box-endereco-entrega");
+  const blocoReserva = document.getElementById("bloco-reserva-casa");
+
+  if (!boxEndereco && blocoReserva) {
+    boxEndereco = document.createElement("div");
+    boxEndereco.id = "box-endereco-entrega";
+    boxEndereco.className = "box-endereco-entrega";
+    boxEndereco.style.display = "none";
+    boxEndereco.innerHTML = `
+      <p class="endereco-titulo">Endereço para entrega do presente:</p>
+      <p id="texto-endereco-entrega" class="endereco-texto"></p>
+      <div class="endereco-acoes">
+        <button type="button" id="btn-copiar-endereco" class="btn-primario largura-total">
+          Copiar endereço de entrega
+        </button>
+        <a
+          id="btn-ir-loja-pos-reserva"
+          class="btn-dourado largura-total"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ir para a loja finalizar compra
+        </a>
+      </div>
+      <p id="endereco-copiado-msg" class="feedback-sucesso"></p>
+      <small class="endereco-obs">Se você abençoou em dinheiro (Pix/Cartão), não precisa usar este endereço — muito obrigado!</small>
+    `;
+    blocoReserva.appendChild(boxEndereco);
+
+    document
+      .getElementById("btn-copiar-endereco")
+      .addEventListener("click", async () => {
+        if (!ultimoEnderecoLiberado) return;
+        await copiarTexto(ultimoEnderecoLiberado);
+        document.getElementById("endereco-copiado-msg").textContent =
+          "Endereço copiado! Agora é só colar na tela de entrega da loja.";
+      });
+  }
+
+  return boxEndereco;
+}
+
 function abrirModal(item) {
   itemSelecionado = item;
+  ultimoEnderecoLiberado = "";
 
   document.getElementById("modal-categoria").textContent =
     item.categoria === "casa" ? "Para Nossa Casa" : "Cota de Lua de Mel";
@@ -494,7 +557,7 @@ function abrirModal(item) {
   const modalValor = document.getElementById("modal-valor");
   modalValor.textContent = item.valor;
 
-  // 1. Mensagem explicativa dentro da janela do presente
+  // 1. Aviso explicativo dentro do modal
   let avisoModal = document.getElementById("modal-aviso-pagamento");
   if (!avisoModal && modalValor && modalValor.parentElement) {
     avisoModal = document.createElement("div");
@@ -505,35 +568,74 @@ function abrirModal(item) {
 
   if (avisoModal) {
     avisoModal.innerHTML = item.unico
-      ? `<p>Nós escolhemos este produto com carinho! Você pode <strong>pagar o valor diretamente para nós via Pix</strong> abaixo ou <strong>comprar direto no site da loja</strong>.</p>
-         <p><strong>Comprou no site (ou fez o Pix)?</strong> Coloque seu nome lá embaixo e confirme o presente para que nossa lista se atualize automaticamente e evite itens repetidos.</p>`
-      : `<p>Você pode enviar esta cota de Lua de Mel <strong>diretamente para nós via Pix</strong>, escaneando o QR Code ou usando o Copia e Cola abaixo.</p>`;
+      ? `<p><strong>Opção 1 — Abençoar em dinheiro:</strong> use o QR Code ou o Pix abaixo.</p>
+         <p><strong>Opção 2 — Comprar na loja:</strong> informe seu nome lá embaixo para confirmar o presente — a lista atualiza sozinha e libera nosso <strong>endereço de entrega + link da loja</strong> na hora.</p>`
+      : `<p>Você pode enviar esta cota de Lua de Mel diretamente para nós pelo QR Code ou Pix Copia e Cola abaixo.</p>`;
   }
 
-  // 2. QR Code dinâmico + Pix Copia e Cola
-  const campoPix = document.getElementById("modal-pix-codigo");
-  campoPix.value = item.pix;
-
-  let containerQr = document.getElementById("modal-pix-qr-wrap");
-  if (!containerQr && campoPix && campoPix.parentElement) {
-    containerQr = document.createElement("div");
-    containerQr.id = "modal-pix-qr-wrap";
-    containerQr.className = "pix-qr-wrap";
-    containerQr.innerHTML = `
-      <img id="modal-pix-qr" class="pix-qr-img" alt="QR Code Pix" />
-      <small>Aponte a câmera do app do banco para o QR Code ou use o Pix Copia e Cola abaixo</small>
+  // 2. Bloco principal de QR Code + botão opcional do Mercado Pago
+  let blocoQrDinheiro = document.getElementById("modal-qr-dinheiro-wrap");
+  if (!blocoQrDinheiro && avisoModal) {
+    blocoQrDinheiro = document.createElement("div");
+    blocoQrDinheiro.id = "modal-qr-dinheiro-wrap";
+    blocoQrDinheiro.className = "bloco-link-pagamento";
+    blocoQrDinheiro.innerHTML = `
+      <div id="modal-qr-box" class="pix-qr-wrap">
+        <img id="modal-qr-img" class="pix-qr-img" alt="QR Code para pagamento" />
+        <small id="modal-qr-legenda"></small>
+      </div>
+      <a id="btn-link-pagamento" class="btn-dourado largura-total btn-mp" target="_blank" rel="noopener noreferrer">
+        Pagar com Cartão ou Pix (Mercado Pago)
+      </a>
     `;
-    campoPix.parentElement.insertBefore(containerQr, campoPix);
+    avisoModal.insertAdjacentElement("afterend", blocoQrDinheiro);
   }
 
-  const imgQr = document.getElementById("modal-pix-qr");
-  if (imgQr && containerQr) {
-    if (item.pix && item.pix.startsWith("000201")) {
-      imgQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(item.pix)}`;
-      containerQr.style.display = "flex";
+  const temPixValido = Boolean(
+    item.pix && item.pix.startsWith("000201") && item.pix.length > 100,
+  );
+  const temLinkPagamento = Boolean(
+    item.linkPagamento && item.linkPagamento.startsWith("http"),
+  );
+
+  const qrBox = document.getElementById("modal-qr-box");
+  const qrImg = document.getElementById("modal-qr-img");
+  const qrLegenda = document.getElementById("modal-qr-legenda");
+  const btnMp = document.getElementById("btn-link-pagamento");
+
+  if (qrBox && qrImg && qrLegenda) {
+    if (temPixValido) {
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(item.pix)}`;
+      qrLegenda.textContent =
+        "Aponte a câmera do app do seu banco para o QR Code Pix";
+      qrBox.style.display = "flex";
+    } else if (temLinkPagamento) {
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data=${encodeURIComponent(item.linkPagamento)}`;
+      qrLegenda.textContent =
+        "Aponte a câmera do celular para abrir o link de pagamento";
+      qrBox.style.display = "flex";
     } else {
-      containerQr.style.display = "none";
+      qrBox.style.display = "none";
     }
+  }
+
+  if (btnMp) {
+    if (temLinkPagamento) {
+      btnMp.href = item.linkPagamento;
+      btnMp.style.display = "block";
+    } else {
+      btnMp.style.display = "none";
+    }
+  }
+
+  // 3. Campo de Pix Copia e Cola (só aparece quando o código Pix está completo)
+  const campoPix = document.getElementById("modal-pix-codigo");
+  const blocoPix = campoPix ? campoPix.closest(".bloco-pix") : null;
+  if (blocoPix) {
+    blocoPix.style.display = temPixValido ? "block" : "none";
+  }
+  if (campoPix && temPixValido) {
+    campoPix.value = item.pix;
   }
 
   document.getElementById("pix-copiado-msg").textContent = "";
@@ -541,25 +643,35 @@ function abrirModal(item) {
 
   const inputNome = document.getElementById("input-nome-presenteador");
   inputNome.value = "";
-  inputNome.placeholder = "Seu nome para marcar como comprado";
+  inputNome.placeholder = "Digite seu nome";
 
-  // 3. Bloco de compra na loja + atualização automática da planilha
+  const btnReservar = document.getElementById("btn-reservar-item");
+  btnReservar.disabled = false;
+
+  const boxEndereco = garantirBoxEndereco();
+  if (boxEndereco) {
+    boxEndereco.style.display = "none";
+    document.getElementById("endereco-copiado-msg").textContent = "";
+  }
+
+  // 4. Bloco de compra na loja + reserva automática + liberação do endereço
   const blocoReserva = document.getElementById("bloco-reserva-casa");
   const linkLoja = document.getElementById("modal-link-loja");
+
   if (item.unico) {
     blocoReserva.style.display = "block";
     linkLoja.style.display = item.linkLoja ? "inline-block" : "none";
-    if (item.linkLoja) linkLoja.href = item.linkLoja;
+    if (item.linkLoja) {
+      linkLoja.href = item.linkLoja;
+      linkLoja.textContent = "Conferir produto na loja antes de reservar →";
+    }
 
     const instrucao = blocoReserva.querySelector(".instrucao-reserva");
     if (instrucao) {
       instrucao.innerHTML =
-        "<strong>Comprou direto no site da loja (ou fez o Pix)?</strong> Coloque seu nome abaixo e confirme para atualizar nossa lista automaticamente:";
+        "<strong>Vai comprar na loja ou já fez o pagamento?</strong> Confirme com seu nome para dar baixa na lista e liberar nosso endereço de entrega:";
     }
-    const btnReservar = document.getElementById("btn-reservar-item");
-    if (btnReservar) {
-      btnReservar.textContent = "Confirmar compra";
-    }
+    btnReservar.textContent = "Confirmar e liberar endereço";
   } else {
     blocoReserva.style.display = "none";
   }
@@ -588,12 +700,7 @@ document
   .getElementById("btn-copiar-pix")
   .addEventListener("click", async () => {
     const campo = document.getElementById("modal-pix-codigo");
-    try {
-      await navigator.clipboard.writeText(campo.value);
-    } catch {
-      campo.select();
-      document.execCommand("copy");
-    }
+    await copiarTexto(campo.value);
     document.getElementById("pix-copiado-msg").textContent =
       "Código Pix copiado! Agora cole no app do seu banco.";
   });
@@ -631,7 +738,7 @@ document
     }
 
     botao.disabled = true;
-    feedback.textContent = "Registrando...";
+    feedback.textContent = "Registrando e liberando endereço...";
 
     try {
       const resposta = await fetch(CONFIG.appsScriptUrl, {
@@ -654,6 +761,7 @@ document
         }
         feedback.textContent =
           dados.erro || "Não foi possível reservar este presente.";
+        botao.disabled = false;
         return;
       }
 
@@ -661,11 +769,29 @@ document
       renderizarPresentes();
       feedback.textContent =
         "Presente confirmado na nossa lista! Muito obrigado!";
+
+      // Libera automaticamente o endereço e o botão direto para a loja
+      const boxEndereco = garantirBoxEndereco();
+      if (boxEndereco && dados.enderecoEntrega) {
+        ultimoEnderecoLiberado = dados.enderecoEntrega;
+        document.getElementById("texto-endereco-entrega").textContent =
+          dados.enderecoEntrega;
+
+        const btnIrLoja = document.getElementById("btn-ir-loja-pos-reserva");
+        if (itemSelecionado.linkLoja) {
+          btnIrLoja.href = itemSelecionado.linkLoja;
+          btnIrLoja.style.display = "block";
+        } else {
+          btnIrLoja.style.display = "none";
+        }
+
+        boxEndereco.style.display = "block";
+        boxEndereco.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     } catch (erro) {
       console.error("Erro ao reservar presente:", erro);
       feedback.textContent =
         "Erro ao conectar com a planilha. Tente novamente.";
-    } finally {
       botao.disabled = false;
     }
   });

@@ -358,6 +358,7 @@ body.bloqueado {
   letter-spacing: 0.03em;
   cursor: pointer;
   border: none;
+  text-align: center;
   transition:
     opacity 0.2s,
     background-color 0.2s,
@@ -392,7 +393,6 @@ body.bloqueado {
 .btn-whatsapp {
   background-color: #25d366;
   color: var(--branco);
-  text-align: center;
   margin-top: 0.8rem;
 }
 
@@ -828,12 +828,22 @@ body.bloqueado {
   margin-top: 0.45rem;
 }
 
+.bloco-link-pagamento {
+  margin-bottom: 0.8rem;
+  text-align: center;
+}
+
+.btn-mp {
+  margin-top: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
 .pix-qr-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
-  margin: 0.8rem 0;
+  margin: 0.6rem 0;
   text-align: center;
 }
 
@@ -893,6 +903,46 @@ body.bloqueado {
   padding: 0.6rem;
   border: 1px solid #cfd6dc;
   border-radius: 4px;
+}
+
+/* BOX DO ENDEREÇO LIBERADO AUTOMATICAMENTE */
+.box-endereco-entrega {
+  margin-top: 0.9rem;
+  padding: 1rem;
+  background: var(--off-white);
+  border: 1px solid var(--dourado);
+  border-radius: 6px;
+}
+
+.endereco-titulo {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--azul-marinho);
+  margin-bottom: 0.4rem;
+}
+
+.endereco-texto {
+  white-space: pre-line;
+  font-size: 0.88rem;
+  color: var(--texto);
+  background: var(--branco);
+  border: 1px solid rgba(191, 160, 101, 0.4);
+  border-radius: 4px;
+  padding: 0.65rem 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.endereco-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.endereco-obs {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--suave);
 }
 
 .rodape {
